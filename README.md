@@ -1,3 +1,23 @@
+# Leo's Lucha Learning Arena — v17 PRIVACY FIX (staged 2026-11-30, NOT pushed)
+
+**v17 changes (on top of the v16 package below):** the class code and the
+offline roster snapshot now live in sessionStorage, not localStorage. In
+v16, one code entry permanently unlocked the class roster on that browser:
+every later visit auto-loaded the full roster (names, teams, points) with
+nothing typed, and a full roster copy sat in localStorage as an offline
+snapshot. v17 shows the roster only in the visit where the code is entered
+(or a teacher is signed in); a new visit starts at the doors. A small
+teacher-v17.js wipes the permanent copies older versions left on a device.
+Also fixed: a second teacher's class goal label — their students' meter and
+the teacher's goal widget now read that teacher's own saved goal instead of
+the legacy class's slot. The server already refused roster data without a
+valid code or teacher session in v16 and still does; all v16 flows, class
+codes, art and data are unchanged. Verification: 61/61 local checks passed
+(see V17-VERIFICATION.txt in this package). Push steps are the same GitHub
+Desktop flow as below.
+
+---
+
 # Leo's Lucha Learning Arena — v16 MULTI-TEACHER (staged 2026-11-29, NOT pushed)
 
 **v16 changes (on top of the v15 package below):** the Arena is now

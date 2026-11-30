@@ -11136,8 +11136,8 @@ var Actions = {
     }
   }),
   getClassGoal: defineAction({
-    description: "Return the current class goal, if one is set.",
-    request: object({}),
+    description: "Return the current class goal, if one is set. A signed-in v16 teacher gets their own per-teacher goal with their own classes' aggregate; everyone else gets the legacy class goal.",
+    request: object({ teacherToken: teacherTokenField }),
     response: object({
       active: boolean2(),
       target: number2(),
@@ -11147,7 +11147,32 @@ var Actions = {
       labelEs: string2()
     }),
     privileged: [privileged.pgMode, privileged.pgQuery],
-    async handler(ctx) {
+    async handler(ctx, args) {
+      const callerGG = await callerTeacherV16(ctx, args.teacherToken);
+      if (callerGG && callerGG.id !== "t-legacy") {
+        const storeGG = await getStore(ctx);
+        const rawGoalV = await storeGG.metaGet(`class_goal_v16:${callerGG.id}`);
+        let goalV = null;
+        try {
+          goalV = rawGoalV ? JSON.parse(rawGoalV) : null;
+        } catch {
+          goalV = null;
+        }
+        await ensureRoster(ctx);
+        const mineGG = await classesOfTeacherV16(ctx, callerGG.id);
+        const codesGG = new Set(mineGG.map((c) => c.code));
+        const mapGG = await readStudentClassV16(ctx);
+        const rosterGG = (await storeGG.studentsAll()).filter((r) => codesGG.has(mapGG[r.id] ?? ""));
+        let currentGG = 0;
+        for (const r of rosterGG) {
+          const st = parseState(r.stateJson);
+          for (const m of Object.values(st.mastery ?? {}))
+            currentGG += m.correct ?? 0;
+        }
+        if (!goalV)
+          return { active: false, target: 0, baseline: 0, current: currentGG, labelEn: "", labelEs: "" };
+        return { active: true, target: goalV.target ?? 0, baseline: 0, current: currentGG, labelEn: goalV.labelEn ?? "", labelEs: goalV.labelEs ?? "" };
+      }
       const store = await getStore(ctx);
       const rawGoal = await store.metaGet("class_goal");
       let goal = null;
@@ -11173,8 +11198,8 @@ var Actions = {
     }
   }),
   getClassMeter: defineAction({
-    description: "Return the class celebration meter: the shared goal and the whole-class aggregate progress only (no per-student data).",
-    request: object({}),
+    description: "Return the class celebration meter: the shared goal and the whole-class aggregate progress only (no per-student data). With a v16 class code, returns that class teacher's own goal and that class's aggregate.",
+    request: object({ classCode: string2().max(12).optional() }),
     response: object({
       active: boolean2(),
       labelEn: string2(),
@@ -11184,7 +11209,33 @@ var Actions = {
       met: boolean2()
     }),
     privileged: [privileged.pgMode, privileged.pgQuery],
-    async handler(ctx) {
+    async handler(ctx, args) {
+      if (args.classCode) {
+        const clsM = await resolveClassV16(ctx, args.classCode);
+        if (clsM && clsM.teacherId !== "t-legacy") {
+          const storeM = await getStore(ctx);
+          const rawM = await storeM.metaGet(`class_goal_v16:${clsM.teacherId}`);
+          let goalM = null;
+          try {
+            goalM = rawM ? JSON.parse(rawM) : null;
+          } catch {
+            goalM = null;
+          }
+          if (!goalM)
+            return { active: false, labelEn: "", labelEs: "", progress: 0, span: 0, met: false };
+          await ensureRoster(ctx);
+          const rosterM = await studentsForClassV16(ctx, clsM.code);
+          let currentM = 0;
+          for (const r of rosterM) {
+            const st = parseState(r.stateJson);
+            for (const m of Object.values(st.mastery ?? {}))
+              currentM += m.correct ?? 0;
+          }
+          const spanM = Math.max(1, goalM.target ?? 1);
+          const progressM = Math.min(spanM, Math.max(0, currentM));
+          return { active: true, labelEn: goalM.labelEn ?? "", labelEs: goalM.labelEs ?? "", progress: progressM, span: spanM, met: progressM >= spanM };
+        }
+      }
       const store = await getStore(ctx);
       const rawGoal = await store.metaGet("class_goal");
       let goal = null;

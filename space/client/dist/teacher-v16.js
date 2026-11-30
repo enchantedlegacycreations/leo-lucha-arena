@@ -207,7 +207,7 @@
     open.addEventListener("click", function () {
       try {
         if (state.token) window.sessionStorage.setItem("arena.teacherToken", state.token);
-        if (state.classCode) window.localStorage.setItem("arena.classCode", state.classCode);
+        if (state.classCode) window.sessionStorage.setItem("arena.classCode", state.classCode);
       } catch (e) {}
       window.location.reload();
     });
