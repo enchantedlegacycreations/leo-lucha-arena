@@ -6707,20 +6707,200 @@ async function isTeacher(ctx, token) {
   return sessions.some((s) => s.exp > now && safeEqualHex(s.h, h));
 }
 async function requireTeacher(ctx, token) {
-  if (!await isTeacher(ctx, token)) {
-    throw new Error("Teacher access locked: enter the teacher PIN first.");
-  }
+  if (await isTeacher(ctx, token))
+    return;
+  if (await v16TeacherForToken(ctx, token))
+    return;
+  throw new Error("Teacher access locked: enter the teacher PIN first.");
 }
 var teacherTokenField = string2().max(200).optional();
+/* ---- Arena v16 multi-teacher layer (2026-11-29) ----
+   A registry of teachers, classes and student->class mapping lives in meta
+   alongside the legacy single-teacher keys. The legacy teacher (JC) migrates
+   in as teacher "t-legacy": his email, PIN record, recovery phrase and class
+   code are read from the existing legacy keys, so his door, PIN and class
+   keep working exactly as before. New teachers claim their OWN account,
+   PIN and class code; sessions minted here are bound to one teacher id and
+   every roster/class read below is scoped through the student->class map. */
+var TEACHERS_V16_KEY = "teachers_v16";
+var CLASSES_V16_KEY = "classes_v16";
+var SESSIONS_V16_KEY = "teacher_sessions_v16";
+var STUDENT_CLASS_V16_KEY = "student_class_v16";
+var ASSIGNMENT_OWNER_V16_KEY = "assignment_owner_v16";
+var CLAIM_FAILS_V16_KEY = "teacher_claim_fails_v16";
+async function readJsonMeta(ctx, key, fallback) {
+  const store = await getStore(ctx);
+  const raw = await store.metaGet(key);
+  try {
+    const v = raw ? JSON.parse(raw) : null;
+    return v ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+async function readTeachersV16(ctx) {
+  const v = await readJsonMeta(ctx, TEACHERS_V16_KEY, null);
+  return Array.isArray(v) ? v : null;
+}
+async function writeTeachersV16(ctx, teachers) {
+  await writeMeta(ctx, TEACHERS_V16_KEY, JSON.stringify(teachers));
+}
+async function readClassesV16(ctx) {
+  const v = await readJsonMeta(ctx, CLASSES_V16_KEY, []);
+  return Array.isArray(v) ? v : [];
+}
+async function writeClassesV16(ctx, classes) {
+  await writeMeta(ctx, CLASSES_V16_KEY, JSON.stringify(classes));
+}
+async function readStudentClassV16(ctx) {
+  const v = await readJsonMeta(ctx, STUDENT_CLASS_V16_KEY, {});
+  return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+}
+async function writeStudentClassV16(ctx, map) {
+  await writeMeta(ctx, STUDENT_CLASS_V16_KEY, JSON.stringify(map));
+}
+async function ensureV16(ctx) {
+  let teachers = await readTeachersV16(ctx);
+  if (teachers) {
+    /* Keep teacher 1's registry record in step with the legacy keys, so a
+       PIN or email set through the original Maestro door (before or after
+       the first v16 call) is the same record the v16 door checks. */
+    const t1s = teachers.find((t) => t.id === "t-legacy");
+    if (t1s) {
+      const le = await readTeacherEmail(ctx);
+      const lp = await readTeacherPin(ctx);
+      let dirty = false;
+      if (le && t1s.email !== le) { t1s.email = le; dirty = true; }
+      if (lp && (t1s.pinSalt !== lp.salt || t1s.pinHash !== lp.hash)) { t1s.pinSalt = lp.salt; t1s.pinHash = lp.hash; dirty = true; }
+      if (dirty)
+        await writeTeachersV16(ctx, teachers);
+    }
+    return teachers;
+  }
+  const store = await getStore(ctx);
+  const legacyEmail = await readTeacherEmail(ctx);
+  const legacyPin = await readTeacherPin(ctx);
+  const legacyRecovery = await readRecovery(ctx);
+  teachers = [{
+    id: "t-legacy",
+    email: legacyEmail,
+    pinSalt: legacyPin ? legacyPin.salt : "",
+    pinHash: legacyPin ? legacyPin.hash : "",
+    recoverySalt: legacyRecovery ? legacyRecovery.salt : "",
+    recoveryHash: legacyRecovery ? legacyRecovery.hash : "",
+    fails: 0,
+    lockedUntil: 0,
+    createdAt: Date.now()
+  }];
+  await writeTeachersV16(ctx, teachers);
+  let classes = await readClassesV16(ctx);
+  if (classes.length === 0) {
+    let code = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
+    if (!code) {
+      code = makeClassCode();
+      await store.metaSet("class_code", code);
+    }
+    const grade = await readClassGrade(ctx);
+    classes = [{ code, teacherId: "t-legacy", name: "", grade, createdAt: Date.now() }];
+    await writeClassesV16(ctx, classes);
+    const rows = await store.studentsAll();
+    const map = {};
+    for (const r of rows)
+      map[r.id] = code;
+    await writeStudentClassV16(ctx, map);
+  }
+  return teachers;
+}
+async function teacher1V16(ctx) {
+  const teachers = await ensureV16(ctx);
+  return teachers.find((t) => t.id === "t-legacy") ?? teachers[0];
+}
+async function mintV16Session(ctx, teacherId) {
+  const token = randomHex(32);
+  let sessions = await readJsonMeta(ctx, SESSIONS_V16_KEY, []);
+  if (!Array.isArray(sessions))
+    sessions = [];
+  const now = Date.now();
+  sessions = sessions.filter((s) => s.exp > now);
+  sessions.push({ h: await sha256Hex(token), exp: now + TEACHER_SESSION_MS, teacherId });
+  await writeMeta(ctx, SESSIONS_V16_KEY, JSON.stringify(sessions.slice(-24)));
+  return token;
+}
+async function v16TeacherForToken(ctx, token) {
+  if (!token)
+    return null;
+  let sessions = await readJsonMeta(ctx, SESSIONS_V16_KEY, []);
+  if (!Array.isArray(sessions))
+    return null;
+  const h = await sha256Hex(token);
+  const now = Date.now();
+  const s = sessions.find((x) => x.exp > now && safeEqualHex(x.h, h));
+  if (!s)
+    return null;
+  const teachers = await ensureV16(ctx);
+  return teachers.find((t) => t.id === s.teacherId) ?? null;
+}
+async function callerTeacherV16(ctx, token) {
+  const t = await v16TeacherForToken(ctx, token);
+  if (t)
+    return t;
+  if (await isTeacher(ctx, token))
+    return await teacher1V16(ctx);
+  return null;
+}
+function normClassCode(code) {
+  return (code ?? "").trim().toUpperCase().replace(/[\s-]/g, "");
+}
+async function resolveClassV16(ctx, code) {
+  const got = normClassCode(code);
+  if (!got)
+    return null;
+  await ensureV16(ctx);
+  const classes = await readClassesV16(ctx);
+  const hit = classes.find((c) => c.code === got);
+  if (hit)
+    return hit;
+  const store = await getStore(ctx);
+  const legacy = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
+  if (legacy && got === legacy) {
+    const t1 = await teacher1V16(ctx);
+    return { code: legacy, teacherId: t1.id, name: "", grade: await readClassGrade(ctx), createdAt: 0 };
+  }
+  return null;
+}
+async function uniqueClassCodeV16(ctx) {
+  const classes = await readClassesV16(ctx);
+  const store = await getStore(ctx);
+  const legacy = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
+  for (let i = 0;i < 40; i++) {
+    const code = makeClassCode();
+    if (code !== legacy && !classes.some((c) => c.code === code))
+      return code;
+  }
+  return makeClassCode() + makeClassCode().slice(0, 2);
+}
+async function studentsForClassV16(ctx, code) {
+  const store = await getStore(ctx);
+  const rows = await store.studentsByName();
+  const map = await readStudentClassV16(ctx);
+  return rows.filter((r) => map[r.id] === code);
+}
+async function classesOfTeacherV16(ctx, teacherId) {
+  const classes = await readClassesV16(ctx);
+  return classes.filter((c) => c.teacherId === teacherId);
+}
+async function classSummaryV16(ctx, cls) {
+  const students = await studentsForClassV16(ctx, cls.code);
+  return { code: cls.code, name: cls.name ?? "", grade: cls.grade ?? "", studentCount: students.length };
+}
 async function gateAccess(ctx, token, classCode) {
   const teacher = await isTeacher(ctx, token);
   if (teacher)
     return { teacher: true, authorized: true };
+  if (await v16TeacherForToken(ctx, token))
+    return { teacher: true, authorized: true };
   if (classCode) {
-    const store = await getStore(ctx);
-    const want = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
-    const got = classCode.trim().toUpperCase().replace(/[\s-]/g, "");
-    if (want && got === want)
+    if (await resolveClassV16(ctx, classCode))
       return { teacher: false, authorized: true };
   }
   return { teacher: false, authorized: false };
@@ -7053,7 +7233,7 @@ var Actions = {
     response: object({ valid: boolean2() }),
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
-      return { valid: await isTeacher(ctx, args.token) };
+      return { valid: (await isTeacher(ctx, args.token)) || (await v16TeacherForToken(ctx, args.token)) !== null };
     }
   }),
   lockTeacher: defineAction({
@@ -7082,10 +7262,34 @@ var Actions = {
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       await requireTeacher(ctx, args.teacherToken);
+      const callerCP = await callerTeacherV16(ctx, args.teacherToken);
+      if (callerCP && callerCP.id !== "t-legacy") {
+        if (!validPinFormat(args.newPin))
+          return { ok: false, reason: "bad-pin" };
+        const teachersCP = await ensureV16(ctx);
+        const recCP = teachersCP.find((t) => t.id === callerCP.id);
+        if (recCP) {
+          const saltCP = randomHex(16);
+          recCP.pinSalt = saltCP;
+          recCP.pinHash = await pinHash(saltCP, args.newPin);
+          await writeTeachersV16(ctx, teachersCP);
+        }
+        return { ok: true, reason: "" };
+      }
       if (!validPinFormat(args.newPin))
         return { ok: false, reason: "bad-pin" };
       const salt = randomHex(16);
       await writeMeta(ctx, TEACHER_PIN_KEY, JSON.stringify({ salt, hash: await pinHash(salt, args.newPin) }));
+      const teachersSync = await ensureV16(ctx);
+      const t1Sync = teachersSync.find((t) => t.id === "t-legacy");
+      if (t1Sync) {
+        const recSync = await readTeacherPin(ctx);
+        if (recSync) {
+          t1Sync.pinSalt = recSync.salt;
+          t1Sync.pinHash = recSync.hash;
+          await writeTeachersV16(ctx, teachersSync);
+        }
+      }
       return { ok: true, reason: "" };
     }
   }),
@@ -10461,7 +10665,14 @@ var Actions = {
       const weekCounts = new Map;
       let todayTotal = 0;
       let weekTotal = 0;
-      const roster = await store.studentsAll();
+      const callerFS = await callerTeacherV16(ctx, args.teacherToken);
+      let roster = await store.studentsAll();
+      if (callerFS && callerFS.id !== "t-legacy") {
+        const mineFS = await classesOfTeacherV16(ctx, callerFS.id);
+        const codesFS = new Set(mineFS.map((c) => c.code));
+        const mapFS = await readStudentClassV16(ctx);
+        roster = roster.filter((r) => codesFS.has(mapFS[r.id] ?? ""));
+      }
       for (const s of roster) {
         const raw = await store.metaGet(`feelings_entries:${s.id}`);
         if (!raw)
@@ -10782,6 +10993,18 @@ var Actions = {
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       await requireTeacher(ctx, args.teacherToken);
+      const caller = await callerTeacherV16(ctx, args.teacherToken);
+      if (caller && caller.id !== "t-legacy") {
+        let mine = await classesOfTeacherV16(ctx, caller.id);
+        if (mine.length === 0) {
+          const code = await uniqueClassCodeV16(ctx);
+          const classes = await readClassesV16(ctx);
+          classes.push({ code, teacherId: caller.id, name: "", grade: "", createdAt: Date.now() });
+          await writeClassesV16(ctx, classes);
+          mine = [{ code, teacherId: caller.id, name: "", grade: "", createdAt: Date.now() }];
+        }
+        return { code: mine[0].code };
+      }
       const store = await getStore(ctx);
       let code = await store.metaGet("class_code") ?? "";
       if (!code) {
@@ -10798,9 +11021,38 @@ var Actions = {
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       await requireTeacher(ctx, args.teacherToken);
+      const caller = await callerTeacherV16(ctx, args.teacherToken);
+      if (caller && caller.id !== "t-legacy") {
+        const classes = await readClassesV16(ctx);
+        const mine = classes.find((c) => c.teacherId === caller.id);
+        if (mine) {
+          const old = mine.code;
+          mine.code = await uniqueClassCodeV16(ctx);
+          await writeClassesV16(ctx, classes);
+          const map = await readStudentClassV16(ctx);
+          for (const k of Object.keys(map))
+            if (map[k] === old)
+              map[k] = mine.code;
+          await writeStudentClassV16(ctx, map);
+          ctx.invalidateQueries();
+          return { code: mine.code };
+        }
+      }
       const store = await getStore(ctx);
       const code = makeClassCode();
       await store.metaSet("class_code", code);
+      const classes2 = await readClassesV16(ctx);
+      const legacyCls = classes2.find((c) => c.teacherId === "t-legacy");
+      if (legacyCls) {
+        const old = legacyCls.code;
+        legacyCls.code = code;
+        await writeClassesV16(ctx, classes2);
+        const map = await readStudentClassV16(ctx);
+        for (const k of Object.keys(map))
+          if (map[k] === old)
+            map[k] = code;
+        await writeStudentClassV16(ctx, map);
+      }
       ctx.invalidateQueries();
       return { code };
     }
@@ -10811,13 +11063,11 @@ var Actions = {
     response: object({ ok: boolean2(), students: array(studentOut) }),
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
-      const store = await getStore(ctx);
-      const want = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
-      const got = args.code.trim().toUpperCase().replace(/[\s-]/g, "");
-      if (!want || got !== want)
+      const cls = await resolveClassV16(ctx, args.code);
+      if (!cls)
         return { ok: false, students: [] };
       await ensureRoster(ctx);
-      const roster = await store.studentsByName();
+      const roster = await studentsForClassV16(ctx, cls.code);
       const radioMaster = await readRadioLeoMaster(ctx);
       return {
         ok: true,
@@ -10836,14 +11086,13 @@ var Actions = {
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       const store = await getStore(ctx);
-      const want = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
-      const got = args.code.trim().toUpperCase().replace(/[\s-]/g, "");
-      if (!want || got !== want)
+      const cls = await resolveClassV16(ctx, args.code);
+      if (!cls)
         return { status: "bad-code", student: null, matches: [] };
       await ensureRoster(ctx);
       const cleanName = args.name.trim().replace(/\s+/g, " ");
       const norm = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
-      const roster = await store.studentsByName();
+      const roster = await studentsForClassV16(ctx, cls.code);
       const radioMaster = await readRadioLeoMaster(ctx);
       const toOut = (r) => studentRowOut(r, { teacher: false, radioMaster });
       const matches = roster.filter((r) => norm(r.name) === norm(cleanName));
@@ -10866,7 +11115,7 @@ var Actions = {
         }
         return { status: "joined", student: toOut(row), matches: [] };
       }
-      const grade = await readClassGrade(ctx);
+      const grade = cls.grade || await readClassGrade(ctx);
       const fresh = defaultState("es", grade);
       fresh.joinedViaCodeAt = new Date().toISOString();
       const badgeColor = pickBadgeColor(roster);
@@ -10878,6 +11127,9 @@ var Actions = {
         badgeColor,
         stateJson: JSON.stringify(fresh)
       });
+      const scMapSJ = await readStudentClassV16(ctx);
+      scMapSJ[id] = cls.code;
+      await writeStudentClassV16(ctx, scMapSJ);
       ctx.invalidateQueries();
       const created = { id, name: cleanName, groupName: "", badgeColor, secretPicture: "", radioLeo: 0, stateJson: JSON.stringify(fresh), updatedAt: new Date };
       return { status: "joined", student: toOut(created), matches: [] };
@@ -10905,7 +11157,10 @@ var Actions = {
         goal = null;
       }
       await ensureRoster(ctx);
-      const roster = await store.studentsAll();
+      const legacyClassesG = await classesOfTeacherV16(ctx, "t-legacy");
+      const legacyCodeG = legacyClassesG[0]?.code ?? "";
+      const mapG = await readStudentClassV16(ctx);
+      const roster = (await store.studentsAll()).filter((r) => (mapG[r.id] ?? legacyCodeG) === legacyCodeG);
       let current = 0;
       for (const r of roster) {
         const st = parseState(r.stateJson);
@@ -10941,7 +11196,10 @@ var Actions = {
       if (!goal)
         return { active: false, labelEn: "", labelEs: "", progress: 0, span: 0, met: false };
       await ensureRoster(ctx);
-      const roster = await store.studentsAll();
+      const legacyClassesG = await classesOfTeacherV16(ctx, "t-legacy");
+      const legacyCodeG = legacyClassesG[0]?.code ?? "";
+      const mapG = await readStudentClassV16(ctx);
+      const roster = (await store.studentsAll()).filter((r) => (mapG[r.id] ?? legacyCodeG) === legacyCodeG);
       let current = 0;
       for (const r of roster) {
         const st = parseState(r.stateJson);
@@ -10960,6 +11218,12 @@ var Actions = {
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       await requireTeacher(ctx, args.teacherToken);
+      const callerSG = await callerTeacherV16(ctx, args.teacherToken);
+      if (callerSG && callerSG.id !== "t-legacy") {
+        await writeMeta(ctx, `class_goal_v16:${callerSG.id}`, JSON.stringify({ target: args.target, labelEn: args.labelEn, labelEs: args.labelEs }));
+        ctx.invalidateQueries();
+        return { ok: true };
+      }
       const store = await getStore(ctx);
       await ensureRoster(ctx);
       const roster = await store.studentsAll();
@@ -10982,6 +11246,13 @@ var Actions = {
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       await requireTeacher(ctx, args.teacherToken);
+      const callerCG = await callerTeacherV16(ctx, args.teacherToken);
+      if (callerCG && callerCG.id !== "t-legacy") {
+        const storeCG = await getStore(ctx);
+        await storeCG.metaDelete(`class_goal_v16:${callerCG.id}`);
+        ctx.invalidateQueries();
+        return { ok: true };
+      }
       const store = await getStore(ctx);
       await store.metaDelete("class_goal");
       ctx.invalidateQueries();
@@ -11167,17 +11438,32 @@ var Actions = {
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       const store = await getStore(ctx);
-      const teacher = await isTeacher(ctx, args.teacherToken);
+      const legacyTeacher = await isTeacher(ctx, args.teacherToken);
+      const v16Teacher = legacyTeacher ? null : await v16TeacherForToken(ctx, args.teacherToken);
+      const teacher = legacyTeacher || v16Teacher !== null;
       let authorized = teacher;
+      let scopedRows = null;
       if (!authorized && args.classCode) {
-        const want = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
-        const got = args.classCode.trim().toUpperCase().replace(/[\s-]/g, "");
-        authorized = !!want && got === want;
+        const cls = await resolveClassV16(ctx, args.classCode);
+        if (cls) {
+          authorized = true;
+          scopedRows = await studentsForClassV16(ctx, cls.code);
+        }
       }
       if (!authorized)
         return { authorized: false, students: [] };
       await ensureRoster(ctx);
-      const rows = await store.studentsByName();
+      let rows;
+      if (scopedRows) {
+        rows = scopedRows;
+      } else if (v16Teacher) {
+        const mine = await classesOfTeacherV16(ctx, v16Teacher.id);
+        const codes = new Set(mine.map((c) => c.code));
+        const map = await readStudentClassV16(ctx);
+        rows = (await store.studentsByName()).filter((r) => codes.has(map[r.id] ?? ""));
+      } else {
+        rows = await store.studentsByName();
+      }
       const radioMaster = await readRadioLeoMaster(ctx);
       return {
         authorized: true,
@@ -11346,6 +11632,160 @@ var Actions = {
       return { match: false, reason: count >= 5 ? "locked" : "mismatch" };
     }
   }),
+  getTeacherSetupStatusV16: defineAction({
+    description: "Multi-teacher setup status for the v16 Maestro door: how many teacher accounts exist (count only, never emails).",
+    request: object({}),
+    response: object({ teacherCount: number2(), legacyConfigured: boolean2() }),
+    privileged: [privileged.pgMode, privileged.pgQuery],
+    async handler(ctx) {
+      const teachers = await ensureV16(ctx);
+      return { teacherCount: teachers.filter((t) => t.email || t.pinHash).length, legacyConfigured: await readTeacherPin(ctx) !== null };
+    }
+  }),
+  claimTeacherAccountV16: defineAction({
+    description: "Self-serve claim for a NEW teacher: records their Google email, creates their own PIN and their own first class with a fresh class code, and returns a teacher session bound to that new teacher only. Never grants access to any existing teacher's account, class, roster or data.",
+    request: object({ email: string2().min(3).max(120), pin: string2().min(4).max(8), recoveryPhrase: string2().max(120).optional(), className: string2().max(60).optional(), grade: string2().max(4).optional() }),
+    response: object({ ok: boolean2(), reason: string2(), token: string2(), teacherId: string2(), classCode: string2() }),
+    privileged: [privileged.pgMode, privileged.pgQuery],
+    async handler(ctx, args) {
+      const email = args.email.trim().toLowerCase();
+      const fail = (reason) => ({ ok: false, reason, token: "", teacherId: "", classCode: "" });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        return fail("bad-email");
+      if (!validPinFormat(args.pin))
+        return fail("bad-pin");
+      const phrase = (args.recoveryPhrase ?? "").trim();
+      if (phrase && !validPhrase(phrase))
+        return fail("bad-phrase");
+      const claimFails = await readJsonMeta(ctx, CLAIM_FAILS_V16_KEY, { count: 0, lockedUntil: 0 });
+      if (claimFails.lockedUntil > Date.now())
+        return fail("locked");
+      const teachers = await ensureV16(ctx);
+      if (teachers.some((t) => t.email && t.email === email))
+        return fail("already-teacher");
+      const store = await getStore(ctx);
+      const rows = await store.studentsAll();
+      for (const r of rows) {
+        const st = parseState(r.stateJson);
+        if (st.googleEmail && st.googleEmail.trim().toLowerCase() === email)
+          return fail("student-email");
+      }
+      const salt = randomHex(16);
+      const teacher = {
+        id: `t-${Date.now().toString(36)}-${randomHex(4)}`,
+        email,
+        pinSalt: salt,
+        pinHash: await pinHash(salt, args.pin),
+        recoverySalt: "",
+        recoveryHash: "",
+        fails: 0,
+        lockedUntil: 0,
+        createdAt: Date.now()
+      };
+      if (phrase) {
+        const rsalt = randomHex(16);
+        teacher.recoverySalt = rsalt;
+        teacher.recoveryHash = await pinHash(rsalt, normalizePhrase(phrase));
+      }
+      teachers.push(teacher);
+      await writeTeachersV16(ctx, teachers);
+      const code = await uniqueClassCodeV16(ctx);
+      const classes = await readClassesV16(ctx);
+      const grade = args.grade && gradeStart(args.grade) ? args.grade : "";
+      classes.push({ code, teacherId: teacher.id, name: (args.className ?? "").trim(), grade, createdAt: Date.now() });
+      await writeClassesV16(ctx, classes);
+      const token = await mintV16Session(ctx, teacher.id);
+      ctx.invalidateQueries();
+      return { ok: true, reason: "", token, teacherId: teacher.id, classCode: code };
+    }
+  }),
+  checkTeacherEmailV16: defineAction({
+    description: "Check whether a Google email belongs to any registered teacher (boolean only) for the v16 Maestro door routing.",
+    request: object({ email: string2().min(3).max(120) }),
+    response: object({ known: boolean2(), reason: string2() }),
+    privileged: [privileged.pgMode, privileged.pgQuery],
+    async handler(ctx, args) {
+      const email = args.email.trim().toLowerCase();
+      const teachers = await ensureV16(ctx);
+      const known = teachers.some((t) => t.email && t.email === email);
+      return { known, reason: known ? "" : "unknown-email" };
+    }
+  }),
+  verifyTeacherPinV16: defineAction({
+    description: "Sign a registered teacher in with their email plus their OWN PIN (the no-Google fallback entry for v16 teachers). Rate-limited per teacher; mints a session bound to that teacher only and returns that teacher's classes.",
+    request: object({ email: string2().min(3).max(120), pin: string2().min(1).max(8) }),
+    response: object({ ok: boolean2(), reason: string2(), token: string2(), teacherId: string2(), classes: array(object({ code: string2(), name: string2(), grade: string2(), studentCount: number2() })) }),
+    privileged: [privileged.pgMode, privileged.pgQuery],
+    async handler(ctx, args) {
+      const fail = (reason) => ({ ok: false, reason, token: "", teacherId: "", classes: [] });
+      const email = args.email.trim().toLowerCase();
+      const teachers = await ensureV16(ctx);
+      const idx = teachers.findIndex((t) => t.email && t.email === email);
+      if (idx < 0)
+        return fail("unknown-email");
+      const rec = teachers[idx];
+      if (rec.lockedUntil > Date.now())
+        return fail("locked");
+      let okPin = false;
+      if (rec.id === "t-legacy") {
+        const legacy = await readTeacherPin(ctx);
+        okPin = !!legacy && validPinFormat(args.pin) && safeEqualHex(await pinHash(legacy.salt, args.pin), legacy.hash);
+      } else {
+        okPin = validPinFormat(args.pin) && !!rec.pinHash && safeEqualHex(await pinHash(rec.pinSalt, args.pin), rec.pinHash);
+      }
+      if (!okPin) {
+        rec.fails = (rec.fails ?? 0) + 1;
+        rec.lockedUntil = rec.fails >= 5 ? Date.now() + 5 * 60 * 1000 : 0;
+        teachers[idx] = rec;
+        await writeTeachersV16(ctx, teachers);
+        return fail(rec.fails >= 5 ? "locked" : "bad-pin");
+      }
+      rec.fails = 0;
+      rec.lockedUntil = 0;
+      teachers[idx] = rec;
+      await writeTeachersV16(ctx, teachers);
+      const token = await mintV16Session(ctx, rec.id);
+      const mine = await classesOfTeacherV16(ctx, rec.id);
+      const classes = [];
+      for (const c of mine)
+        classes.push(await classSummaryV16(ctx, c));
+      return { ok: true, reason: "", token, teacherId: rec.id, classes };
+    }
+  }),
+  getMyArenaV16: defineAction({
+    description: "Return the signed-in teacher's own account summary and their own classes only (teacher session required).",
+    request: object({ teacherToken: teacherTokenField }),
+    response: object({ teacherId: string2(), email: string2(), classes: array(object({ code: string2(), name: string2(), grade: string2(), studentCount: number2() })) }),
+    privileged: [privileged.pgMode, privileged.pgQuery],
+    async handler(ctx, args) {
+      const caller = await callerTeacherV16(ctx, args.teacherToken);
+      if (!caller)
+        throw new Error("Teacher access locked: enter the teacher PIN first.");
+      const mine = await classesOfTeacherV16(ctx, caller.id);
+      const classes = [];
+      for (const c of mine)
+        classes.push(await classSummaryV16(ctx, c));
+      return { teacherId: caller.id, email: caller.email ?? "", classes };
+    }
+  }),
+  createClassV16: defineAction({
+    description: "Create an additional class with a fresh unique code for the signed-in teacher (v16).",
+    request: object({ teacherToken: teacherTokenField, name: string2().max(60).optional(), grade: string2().max(4).optional() }),
+    response: object({ ok: boolean2(), code: string2() }),
+    privileged: [privileged.pgMode, privileged.pgQuery],
+    async handler(ctx, args) {
+      const caller = await callerTeacherV16(ctx, args.teacherToken);
+      if (!caller)
+        throw new Error("Teacher access locked: enter the teacher PIN first.");
+      const code = await uniqueClassCodeV16(ctx);
+      const classes = await readClassesV16(ctx);
+      const grade = args.grade && gradeStart(args.grade) ? args.grade : "";
+      classes.push({ code, teacherId: caller.id, name: (args.name ?? "").trim(), grade, createdAt: Date.now() });
+      await writeClassesV16(ctx, classes);
+      ctx.invalidateQueries();
+      return { ok: true, code };
+    }
+  }),
   addStudent: defineAction({
     description: "Add a new student to the roster, seeded at the class grade start (teacher session required).",
     request: object({ teacherToken: teacherTokenField, name: string2().min(1).max(40), groupName: string2().max(20).default("") }),
@@ -11364,6 +11804,15 @@ var Actions = {
         badgeColor: pickBadgeColor(await store.studentsAll()),
         stateJson: JSON.stringify(defaultState("es", grade))
       });
+      const callerAS = await callerTeacherV16(ctx, args.teacherToken);
+      if (callerAS && callerAS.id !== "t-legacy") {
+        const mineAS = await classesOfTeacherV16(ctx, callerAS.id);
+        if (mineAS.length > 0) {
+          const scMapAS = await readStudentClassV16(ctx);
+          scMapAS[id] = mineAS[0].code;
+          await writeStudentClassV16(ctx, scMapAS);
+        }
+      }
       ctx.invalidateQueries();
       return { id };
     }
@@ -11403,6 +11852,15 @@ var Actions = {
           stateJson: JSON.stringify(defaultState("es", grade))
         });
         existing.add(name);
+        const callerAB = await callerTeacherV16(ctx, args.teacherToken);
+        if (callerAB && callerAB.id !== "t-legacy") {
+          const mineAB = await classesOfTeacherV16(ctx, callerAB.id);
+          if (mineAB.length > 0) {
+            const scMapAB = await readStudentClassV16(ctx);
+            scMapAB[id] = mineAB[0].code;
+            await writeStudentClassV16(ctx, scMapAB);
+          }
+        }
         added += 1;
         addedNames.push(name);
       }
@@ -11741,7 +12199,15 @@ var Actions = {
       if (!gate.authorized)
         return { assignments: [], classBattleWins: 0, classGrade: "" };
       const store = await getStore(ctx);
-      const rows = await store.assignmentsAll();
+      const allRows = await store.assignmentsAll();
+      const ownersLA = await readJsonMeta(ctx, ASSIGNMENT_OWNER_V16_KEY, {});
+      const callerLA = await callerTeacherV16(ctx, args.teacherToken);
+      const rows = allRows.filter((r) => {
+        const owner = ownersLA[String(r.id)];
+        if (callerLA && callerLA.id !== "t-legacy")
+          return owner === callerLA.id;
+        return !owner || owner === "t-legacy";
+      });
       const winsVal = await store.metaGet("class_battle_wins");
       const classGrade = await readClassGrade(ctx);
       return {
@@ -11792,6 +12258,12 @@ var Actions = {
         windowStart: args.windowStart,
         windowEnd: args.windowEnd
       });
+      const callerCA = await callerTeacherV16(ctx, args.teacherToken);
+      if (callerCA && callerCA.id !== "t-legacy") {
+        const ownersCA = await readJsonMeta(ctx, ASSIGNMENT_OWNER_V16_KEY, {});
+        ownersCA[String(id)] = callerCA.id;
+        await writeMeta(ctx, ASSIGNMENT_OWNER_V16_KEY, JSON.stringify(ownersCA));
+      }
       ctx.invalidateQueries();
       return { id };
     }

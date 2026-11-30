@@ -1,3 +1,24 @@
+# Leo's Lucha Learning Arena — v16 MULTI-TEACHER (staged 2026-11-29, NOT pushed)
+
+**v16 changes (on top of the v15 package below):** the Arena is now
+multi-teacher. A brand-new educator can self-serve: the new bilingual
+"¿Maestra nueva? · New teacher?" door on the welcome screen walks them
+through confirming their teacher Google email, creating their OWN PIN,
+and receiving their OWN class code. Every teacher's roster, progress,
+assignments and settings are isolated per class; a teacher session is
+bound to one teacher and can never open another teacher's class.
+JC's account is migrated automatically as the first teacher: his email,
+PIN, recovery phrase and live class code are read from the existing
+records on first use, and his original Maestro door, PIN-only entry and
+class keep working exactly as before. Students join exactly as today —
+class code, then their name — now routed to the right teacher's class.
+The cold privacy gate is unchanged: a logged-out visitor sees only the
+doors. Verification: 43/43 local checks passed (see V16-VERIFICATION.txt
+in this package). Push steps are the same GitHub Desktop flow as v4–v15
+below; the database connection is unchanged.
+
+---
+
 # Leo's Lucha Learning Arena — standalone deploy package (v8)
 
 This folder is the Arena packaged to run outside Muse, so it can live at
