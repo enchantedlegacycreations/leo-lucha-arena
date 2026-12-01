@@ -257,7 +257,41 @@ const MIME: Record<string, string> = {
   ".mp4": "video/mp4",
 };
 
-async function serveStatic(pathname: string): Promise<Response> {
+/* Cache policy — v18 force-update fix.
+ *
+ * Why v17 never reached returning devices: there is no service worker in
+ * this app; the stale layer was the plain HTTP cache. The v17 privacy
+ * patch changed the app bundle's bytes but kept the v16 filename, and
+ * this server sent every non-HTML file as "public, max-age=3600" with no
+ * ETag/Last-Modified validators (the CDN edge in front of the host
+ * presented an even longer browser TTL). A browser that had cached the
+ * v16 bundle under that URL kept executing v16 code until the cached
+ * copy aged out — the new build was on the server the whole time.
+ *
+ * The v18 rules close that class of failure for good:
+ *   - The HTML shell stays "no-cache": revalidated on every load, so a
+ *     new deploy's entry points are picked up on the very next visit.
+ *   - Files under assets/ carry content-hash filenames — the name
+ *     changes whenever the bytes change (v18 renamed the app bundle so
+ *     its name finally matches its patched content). They get an
+ *     immutable year-long cache: safe, because changed bytes are always
+ *     served under a NEW URL, never under a URL a device already holds.
+ *   - Everything else (the teacher bootstrap scripts) is "no-cache" as
+ *     well: they are small, and the ETag below makes revalidation a
+ *     cheap 304 when nothing changed.
+ * Every static response now carries ETag + Last-Modified, and
+ * conditional requests are honored, so "no-cache" revalidation works
+ * instead of degenerating into blind re-downloads or blind trust.
+ */
+function cacheControlFor(rel: string, target: string): string {
+  if (target.endsWith("index.html")) return "no-cache";
+  if (rel.startsWith("assets/")) {
+    return "public, max-age=31536000, immutable";
+  }
+  return "no-cache";
+}
+
+async function serveStatic(pathname: string, req: Request): Promise<Response> {
   const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
   const file = resolve(join(CLIENT_DIR, rel));
   if (file !== CLIENT_DIR && !file.startsWith(CLIENT_DIR + sep)) {
@@ -266,15 +300,26 @@ async function serveStatic(pathname: string): Promise<Response> {
   const target = existsSync(file) && (await stat(file)).isFile()
     ? file
     : join(CLIENT_DIR, "index.html");
+  const info = await stat(target);
+  const etag = `W/"${info.size}-${Math.floor(info.mtimeMs)}"`;
+  const headers: Record<string, string> = {
+    "content-type": MIME[extname(target)] ?? "application/octet-stream",
+    "cache-control": cacheControlFor(rel, target),
+    etag,
+    "last-modified": info.mtime.toUTCString(),
+  };
+  const ifNoneMatch = req.headers.get("if-none-match");
+  const ifModifiedSince = req.headers.get("if-modified-since");
+  const notModified =
+    (ifNoneMatch !== null && ifNoneMatch === etag) ||
+    (ifNoneMatch === null &&
+      ifModifiedSince !== null &&
+      Date.parse(ifModifiedSince) >= Math.floor(info.mtimeMs / 1000) * 1000);
+  if (notModified) {
+    return new Response(null, { status: 304, headers });
+  }
   const data = await readFile(target);
-  return new Response(data, {
-    headers: {
-      "content-type": MIME[extname(target)] ?? "application/octet-stream",
-      "cache-control": target.endsWith("index.html")
-        ? "no-cache"
-        : "public, max-age=3600",
-    },
-  });
+  return new Response(data, { headers });
 }
 
 spawnWorker();
@@ -308,7 +353,7 @@ const server = Bun.serve({
       return serveBlob(url.pathname.slice("/blobs/".length));
     }
     if (req.method === "GET" || req.method === "HEAD") {
-      return serveStatic(url.pathname);
+      return serveStatic(url.pathname, req);
     }
     return new Response("not found", { status: 404 });
   },

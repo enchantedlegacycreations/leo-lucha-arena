@@ -7,9 +7,20 @@
     <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
          lives outside the space's routes and fails auth. -->
     <link rel="icon" href="data:," />
+    <!-- Arena v18 force-update: run the v17 privacy wipe inline, before any
+         external script loads. In v17 the wipe lived only in an external
+         script file; this shell is revalidated on every visit, so inlined
+         here it cannot be bypassed by a stale cached copy — the permanent
+         localStorage copies older versions left on this device are removed
+         on the first v18 visit, guaranteed. (teacher-v17-3913298b.js below
+         still performs the same wipe as a second layer.) -->
+    <script>
+      try { window.localStorage.removeItem("arena.classCode"); } catch (e) {}
+      try { window.localStorage.removeItem("arena.snapshot.v1"); } catch (e) {}
+    </script>
     <title>Leo's Lucha Learning Arena</title>
-    
-  <link rel="stylesheet" crossorigin href="./assets/index-nxej9dnp.css"><script type="module" crossorigin src="./assets/index-dkxv3a50.js"></script><script defer src="./teacher-v16.js"></script><script defer src="./teacher-v17.js"></script></head>
+
+  <link rel="stylesheet" crossorigin href="./assets/index-nxej9dnp.css"><script type="module" crossorigin src="./assets/index-7b2a4fd5.js"></script><script defer src="./teacher-v16-064546c8.js"></script><script defer src="./teacher-v17-3913298b.js"></script></head>
   <body>
     <div
       data-generated-space-root=""

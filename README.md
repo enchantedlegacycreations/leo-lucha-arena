@@ -1,3 +1,25 @@
+# Leo's Lucha Learning Arena — v18 FORCE-UPDATE FIX (staged 2026-11-30, NOT pushed)
+
+**v18 changes (on top of the v17 package below):** v17's privacy fix never
+reached devices that had already used the Arena. The patched app bundle
+kept the v16 filename, and the host served JS files with an hours-long
+cache lifetime, so returning browsers kept running the cached v16 code —
+v17 was live on the server the whole time. v18 changes ONLY how updates
+arrive; every v17 behavior (class code before the roster, session-only
+storage, the legacy wipe, the goal-label fix) is byte-for-byte in effect.
+The three client JS files now carry content-hash names that match their
+actual bytes (assets/index-7b2a4fd5.js, teacher-v16-064546c8.js,
+teacher-v17-3913298b.js), so a changed file is always a new URL no device
+has cached. The privacy wipe also runs inline in index.html, which is
+revalidated on every visit, so it cannot be bypassed by a stale script.
+And server.ts now sends the HTML shell and the teacher scripts as
+"no-cache" with ETag/Last-Modified validators (304 when unchanged),
+while content-hashed files under assets/ get an immutable year-long
+cache. Push steps are the same GitHub Desktop flow as below; Render
+redeploys on its own. Verification: see V18-VERIFICATION.txt.
+
+---
+
 # Leo's Lucha Learning Arena — v17 PRIVACY FIX (staged 2026-11-30, NOT pushed)
 
 **v17 changes (on top of the v16 package below):** the class code and the

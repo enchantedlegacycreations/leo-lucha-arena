@@ -1,0 +1,162 @@
+Arena v18 force-update fix — verification (local staged servers, disposable DB copies)
+================================================================================
+DIAGNOSIS (why v17 never reached returning devices — measured, not guessed):
+  * There is NO service worker in this app: no sw file in the client dist,
+    no registration call anywhere (the only "serviceworker" strings in the
+    bundle are Vite modulepreload polyfill attribute names). The stale
+    layer was the plain HTTP cache — browser + CDN edge.
+  * v17 changed the app bundle's bytes but kept the v16 FILENAME:
+      v16 assets/index-dkxv3a50.js  md5 2df9122d309a5b0ec5c5c828dfd80eb4
+      v17 assets/index-dkxv3a50.js  md5 7b2a4fd5960ee2c19cb9d4fe978981c8
+    (teacher-v16.js also changed content under its old name.)
+  * The v16/v17 host sent every non-HTML file as
+    "cache-control: public, max-age=3600" with NO ETag / Last-Modified
+    (re-measured against the real v16 server in the takeover test below),
+    and the live Cloudflare-fronted site presented the bundle and the
+    teacher scripts to browsers as "public, max-age=14400" (4 hours,
+    observed with curl on the live origin 2026-11-30). A returning
+    browser inside that window executes the cached v16 bundle without
+    ever asking the server — and the v16 bundle reads the class code
+    from localStorage at init, BEFORE the freshly fetched teacher-v17.js
+    wipe runs (script order). The server had v17 the whole time.
+  * Live check of the fix's preconditions (2026-11-30): GET / on the live
+    site returns the v17 shell (fresh, "no-cache", cf-cache-status
+    DYNAMIC) referencing teacher-v17.js — the shell was never stale;
+    only the JS under reused URLs was.
+
+Baseline (UNPATCHED v16 package, same local run) — root-cause reproduction:
+PASS  base1 cold getRoster -> authorized:false, students:[]   (the Nov 29 API result)
+PASS  base2 getRoster WITH the class code a browser had stored -> full roster, no
+      further interaction   (the request the v16 client makes automatically on load)
+PASS  base3 all 108 actions probed with empty args -> 0 student-record leaks
+PASS  base4 GET / serves a static shell with no roster data; client bundle holds
+      no student data   (checked by student-record signature — the bundle's
+      "Valentina the Brave" character and vocabulary example sentences are
+      game content, not roster data)
+
+v18 suite (patched build, fresh copy of the packaged DB; v16's 43 checks replicated):
+PASS  a1 cold getRoster authorized:false
+PASS  a2 cold getRoster wrong code -> no data
+PASS  a3 join wrong code -> ok:false, empty
+PASS  a4 cold listAssignments empty
+PASS  a5 v16 status leaks no email (keys only)  {'teacherCount': 1, 'legacyConfigured': True}
+PASS  a6 getMyArenaV16 bogus token rejected
+PASS  a7 legacy gate reports configured (booleans only)
+PASS  a8 unknown email -> known:false
+PASS  c1 JC class join returns the 8 packaged roster students
+PASS  c2 legacy PIN door alive (wrong PIN -> bad-pin, not crash)
+PASS  c3 getClassCode without teacher session rejected
+PASS  b1 claim teacher B ok (fresh code in this run)
+PASS  b2 teacher B got a fresh code != legacy code
+PASS  b3 re-claim same email -> already-teacher (no takeover)
+PASS  b4 email now known
+PASS  b5 app session check accepts v16 token (dashboard opens)
+PASS  b6 B sees own class in getMyArenaV16 (studentCount 0)
+PASS  b7 dashboard getClassCode returns B's code
+PASS  b8 B dashboard roster starts empty (isolated)
+PASS  b9 student self-join with B code -> joined
+PASS  b10 new student state exists (fresh: rayos 20, puntos 0)
+PASS  b11 returning student recovers same record
+PASS  b12 code-scoped roster for B shows only Test Student
+PASS  b13 legacy code roster does NOT contain Test Student
+PASS  d1 claim teacher A ok, distinct code
+PASS  d2 student joins A's class
+PASS  d3 A's dashboard sees ONLY A's student
+PASS  d4 B's dashboard sees ONLY B's student
+PASS  d5 A's getMyArenaV16 lists only A's class
+PASS  d6 B's PIN does NOT open A's account (bad-pin)
+PASS  d7 A's own PIN opens A's account (email+PIN fallback), only A's classes
+PASS  d8 addStudent by B appears in B roster only
+PASS  d9 B creates a second class with its own code
+PASS  d10 B now has 2 classes
+PASS  k1 game data pack serves (clipCount = 6015, same as v16)
+PASS  k2 persona 'Kinder Kid' self-joins B class
+PASS  k2 persona 'Second Grader' self-joins B class
+PASS  k2 persona 'Fifth Grader' self-joins B class
+PASS  k3 played progress persists via saveStudent and reads back exactly (45 pts, 1 battle, mastery 9 correct)
+PASS  k4 personas K/2/5 all on B roster with fresh separate states
+PASS  c4 JC legacy class intact after all v16 activity (8 students)
+PASS  c5 v16 registry written alongside legacy keys (classes_v16, student_class_v16, teachers_v16, teacher_sessions_v16)
+PASS  c6 legacy PIN record, recovery record and class code byte-identical after the runs
+
+v17 privacy + goal-label checks (all replicated against v18):
+PASS  v1 cold sweep after patch: all 108 actions with empty args -> 0 student-record
+      leaks. Sweep criterion is roster DISCLOSURE (student records, packaged
+      student ids, suite-created names). Note, verified by inspection: the
+      getGameData curriculum pack contains the first names Diego/Mateo/Mia as
+      story characters and "Carlos Tello" as a translator credit — public
+      learning content served by design, not roster data.
+PASS  s1 cold load with v16 leftovers in localStorage: the bundle's own Zs() returns
+      no code (roster query stays disabled) — the live-check scenario now holds
+PASS  s2 cold load with v16 leftovers: NS() returns no snapshot (no cached roster renders)
+PASS  s3 teacher-v17.js wipes the legacy localStorage class code on load
+PASS  s4 teacher-v17.js wipes the legacy localStorage roster snapshot on load
+PASS  s5 after the code is entered in this visit: Zs() returns it (in-session reloads keep the class)
+PASS  s6 in-session snapshot still readable (offline "use your badge today" fallback within the visit)
+PASS  s7 next visit (new browser session, same device): Zs() empty again — doors only
+PASS  s8 next visit: NS() null again — no roster persists at rest
+PASS  g1 v16 teacher's getClassGoal returns THEIR OWN label (set via setClassGoal) with
+      their own classes' aggregate — the legacy-slot label bug is fixed
+PASS  g2 cold getClassGoal unchanged (legacy goal, byte-for-byte the v16 behavior)
+PASS  g3 teacher A (no goal set) -> inactive, aggregate counts only A's students (0)
+PASS  g4 student meter with B's class code shows B's goal label and B's span (50)
+PASS  g5 cold getClassMeter unchanged (legacy slot)
+PASS  g6 meter with the legacy code stays on the legacy goal
+PASS  g7 meter with A's code (no goal) -> inactive, no B label leaks across classes
+PASS  g8 B clears own goal; legacy goal untouched
+PASS  f1 family peek with wrong secret picture -> wrong, no summary
+PASS  f2 family peek with the correct picture -> only that one student's summary
+
+v18 additions — the wipe cannot be bypassed, and the delivery headers:
+PASS  s9 the inline wipe in the served index.html removes both legacy localStorage
+      keys before any external script runs (executed from the served shell)
+PASS  s10 contrast — v16 bundle: Zs() returns the stored code from localStorage on
+      cold load (the auto-roster hole, at the same decision point)
+PASS  h1 GET / -> 200, cache-control "no-cache", ETag + Last-Modified present
+PASS  h2 GET /assets/index-7b2a4fd5.js -> "public, max-age=31536000, immutable";
+      served bytes md5 7b2a4fd5960ee2c19cb9d4fe978981c8 (the v17 bundle, renamed)
+PASS  h3 GET /teacher-v16-064546c8.js and /teacher-v17-3913298b.js -> "no-cache" + ETag
+PASS  h4 conditional GET with If-None-Match -> 304 for a teacher script and for /
+PASS  h5 GET /assets/index-dkxv3a50.js (the poisoned v16 URL) -> the SPA fallback
+      serves the HTML shell, NOT the old JS — the stale URL is dead
+
+RETURNING-DEVICE TAKEOVER TEST (the point of this release):
+One simulated device — persistent RFC 9111 HTTP cache + persistent
+localStorage, fresh sessionStorage per visit — visiting the REAL packaged
+servers (v16, then v17, then v18) at the same origin, page loads executed
+in true script order, the roster gate judged by each bundle's own
+extracted Zs()/NS() at bundle-init time (the v17 verification method).
+PASS  t1 P1 v16 visit downloads the v16 bundle (served "public, max-age=3600", no ETag)
+PASS  t2 P1 after use, the device holds v16 leftovers (class code + roster snapshot
+      in localStorage, written via v16's own em() and snapshot key)
+PASS  t3 P2 (server upgraded to v17) the fresh v17 shell IS served — HTML was
+      never the stale layer
+PASS  t4 P2 but the bundle comes from the device cache under the reused URL —
+      v16 bytes, no network fetch
+PASS  t5 P2 the stale v16 code reads the stored class code at init -> roster gate
+      OPEN (the Nov 30 live failure, reproduced end to end)
+PASS  t6 P2 teacher-v17.js does arrive and wipe — but only AFTER the bundle
+      already read the code (script order)
+PASS  t7 P3 (server upgraded to v18, same device state) the v18 shell is served:
+      renamed bundle reference + inline wipe
+PASS  t8 P3 the inline wipe removes both legacy keys BEFORE any external script
+PASS  t9 P3 the renamed bundle URL is a cache miss -> the real v18 bundle
+      downloads on this same visit (md5 7b2a4fd5...)
+PASS  t10 P3 at bundle init there is no code and no snapshot -> roster gate
+      CLOSED, doors only
+PASS  t11 P3 the poisoned v16 bundle URL is never requested again (network or cache)
+PASS  t12 P3 after the visit the device holds no roster data at rest — takeover
+      completed in ONE visit, no reload needed
+PASS  t13 P4 second v18 visit: the shell revalidates against the v18 ETag -> 304
+PASS  t14 P4 the bundle is served from cache (immutable), still v18; gate still closed
+
+Package integrity: full-tree byte diff vs the v17 package (8,122 files each)
+shows ONLY: server.ts (cache policy), space/client/dist/index.html (new asset
+URLs + inline wipe), README.md (v18 section), this file (added), and three
+content-hash RENAMES whose bytes are byte-identical to v17's files
+(assets/index-dkxv3a50.js -> assets/index-7b2a4fd5.js;
+teacher-v16.js -> teacher-v16-064546c8.js; teacher-v17.js -> teacher-v17-3913298b.js).
+The v15 painted art bundle, CSS, worker, sdk and the packaged demo database
+are byte-identical (app.db md5 c1afa493...).
+
+==== v16 suite 43/43 · v17 privacy/goal/family checks 19/19 · storage s9/s10 2/2 · headers h1–h5 5/5 · takeover t1–t14 14/14 · baseline 4/4 — 0 failed ====
