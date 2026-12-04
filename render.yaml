@@ -9,7 +9,6 @@ services:
     plan: free
     dockerfilePath: ./Dockerfile
     domains:
-      - play.enchantedlegacycreations.com
       - leolearningarena.com
     healthCheckPath: /healthz
     envVars:
