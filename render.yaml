@@ -8,6 +8,10 @@ services:
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
+    domains:
+      - play.enchantedlegacycreations.com
+      - leolearningarena.com
+      - www.leolearningarena.com
     healthCheckPath: /healthz
     envVars:
       - key: NODE_ENV
