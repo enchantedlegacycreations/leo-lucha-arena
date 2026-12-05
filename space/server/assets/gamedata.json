@@ -7430,19 +7430,22 @@
    "id": "atajo",
    "name": "El Atajo",
    "en": "The Shortcut",
-   "style": "near-miss answers"
+   "style": "near-miss answers",
+   "styleEs": "respuestas casi correctas"
   },
   {
    "id": "revuelto",
    "name": "El Revuelto",
    "en": "The Scrambler",
-   "style": "scrambled choices"
+   "style": "scrambled choices",
+   "styleEs": "opciones revueltas"
   },
   {
    "id": "niebla",
    "name": "La Niebla del Olvido",
    "en": "The Fog of Forgetting",
-   "style": "review battles"
+   "style": "review battles",
+   "styleEs": "batallas de repaso"
   }
  ],
  "avatar_items": [
@@ -7577,6 +7580,41 @@
    "es": "Corona de cempasúchil",
    "cost": 0,
    "earn": "Muertos Week: complete 3 activities / Semana de Muertos: completa 3 actividades"
+  },
+  {
+   "id": "suit_abejita",
+   "slot": "suit",
+   "en": "La Abejita Suit",
+   "es": "Traje La Abejita",
+   "cost": 170
+  },
+  {
+   "id": "suit_tiburon",
+   "slot": "suit",
+   "en": "El Tiburón Suit",
+   "es": "Traje El Tiburón",
+   "cost": 170
+  },
+  {
+   "id": "suit_mapache",
+   "slot": "suit",
+   "en": "El Mapache Suit",
+   "es": "Traje El Mapache",
+   "cost": 160
+  },
+  {
+   "id": "suit_sirena",
+   "slot": "suit",
+   "en": "La Sirena Suit",
+   "es": "Traje La Sirena",
+   "cost": 180
+  },
+  {
+   "id": "suit_dragon",
+   "slot": "suit",
+   "en": "El Dragón Suit",
+   "es": "Traje El Dragón",
+   "cost": 180
   },
   {
    "id": "mask_cempasuchil",
@@ -8427,7 +8465,9 @@
    "esClip": "es_w_sopa",
    "enClip": "en_w_soap",
    "whyEnClip": "ff_0_why_en",
-   "whyEsClip": "ff_0_why_es"
+   "whyEsClip": "ff_0_why_es",
+   "esArt": "ff-sopa-es",
+   "enArt": "ff-sopa-en"
   },
   {
    "es": "pie",
@@ -8439,7 +8479,9 @@
    "esClip": "es_w_pie",
    "enClip": "en_w_pie",
    "whyEnClip": "ff_1_why_en",
-   "whyEsClip": "ff_1_why_es"
+   "whyEsClip": "ff_1_why_es",
+   "esArt": "ff-pie-es",
+   "enArt": "ff-pie-en"
   },
   {
    "es": "once",
@@ -8451,7 +8493,9 @@
    "esClip": "es_w_once",
    "enClip": "en_w_once",
    "whyEnClip": "ff_2_why_en",
-   "whyEsClip": "ff_2_why_es"
+   "whyEsClip": "ff_2_why_es",
+   "esArt": "ff-once-es",
+   "enArt": "ff-once-en"
   },
   {
    "es": "éxito",
@@ -8463,7 +8507,9 @@
    "esClip": "es_w_exito",
    "enClip": "en_w_exit",
    "whyEnClip": "ff_3_why_en",
-   "whyEsClip": "ff_3_why_es"
+   "whyEsClip": "ff_3_why_es",
+   "esArt": "ff-exito-es",
+   "enArt": "ff-exito-en"
   },
   {
    "es": "carpeta",
@@ -8475,7 +8521,9 @@
    "esClip": "es_w_carpeta",
    "enClip": "en_w_carpet",
    "whyEnClip": "ff_4_why_en",
-   "whyEsClip": "ff_4_why_es"
+   "whyEsClip": "ff_4_why_es",
+   "esArt": "ff-carpeta-es",
+   "enArt": "ff-carpeta-en"
   },
   {
    "es": "red",
@@ -8487,7 +8535,9 @@
    "esClip": "es_w_red",
    "enClip": "en_fch_0_0_2",
    "whyEnClip": "ff_5_why_en",
-   "whyEsClip": "ff_5_why_es"
+   "whyEsClip": "ff_5_why_es",
+   "esArt": "ff-red-es",
+   "enArt": "ff-red-en"
   },
   {
    "es": "largo",
@@ -8499,7 +8549,9 @@
    "esClip": "es_w_largo",
    "enClip": "en_w_large",
    "whyEnClip": "ff_6_why_en",
-   "whyEsClip": "ff_6_why_es"
+   "whyEsClip": "ff_6_why_es",
+   "esArt": "ff-largo-es",
+   "enArt": "ff-largo-en"
   },
   {
    "es": "actual",
@@ -8511,7 +8563,9 @@
    "esClip": "es_w_actual",
    "enClip": "en_w_actual",
    "whyEnClip": "ff_7_why_en",
-   "whyEsClip": "ff_7_why_es"
+   "whyEsClip": "ff_7_why_es",
+   "esArt": "ff-actual-es",
+   "enArt": "ff-actual-en"
   },
   {
    "es": "pan",
@@ -8523,7 +8577,9 @@
    "esClip": "es_w_pan",
    "enClip": "en_w_pan",
    "whyEnClip": "ff_8_why_en",
-   "whyEsClip": "ff_8_why_es"
+   "whyEsClip": "ff_8_why_es",
+   "esArt": "ff-pan-es",
+   "enArt": "ff-pan-en"
   },
   {
    "es": "fábrica",
@@ -8535,7 +8591,9 @@
    "esClip": "es_w_fabrica",
    "enClip": "en_w_fabric",
    "whyEnClip": "ff_9_why_en",
-   "whyEsClip": "ff_9_why_es"
+   "whyEsClip": "ff_9_why_es",
+   "esArt": "ff-fabrica-es",
+   "enArt": "ff-fabrica-en"
   }
  ],
  "quests": {
@@ -8773,7 +8831,10 @@
   "ring": {
    "status": "live",
    "mischief_en": "Tournament season! El Atajo keeps moving the trail markers, and La Niebla fogs the rematch cards.",
-   "mischief_es": "¡Temporada de torneo! El Atajo mueve las marcas del camino y La Niebla empaña las tarjetas de revancha."
+   "mischief_es": "¡Temporada de torneo! El Atajo mueve las marcas del camino y La Niebla empaña las tarjetas de revancha.",
+   "goal_en": "Goal: beat the Rudos in battle to win back the trail markers and clear the fog!",
+   "goal_es": "Meta: ¡vence a los Rudos en batalla para recuperar las marcas del camino y despejar la niebla!",
+   "goal_art": "bg-ring"
   },
   "library": {
    "status": "live",
@@ -8783,7 +8844,10 @@
   "music": {
    "status": "live",
    "mischief_en": "El Revuelto scrambled the chant words — nobody can sing them right!",
-   "mischief_es": "¡El Revuelto revolvió las palabras de los cantos: nadie puede cantarlos bien!"
+   "mischief_es": "¡El Revuelto revolvió las palabras de los cantos: nadie puede cantarlos bien!",
+   "goal_en": "Goal: put the chant words back in order so everyone can sing together!",
+   "goal_es": "Meta: ¡pon las palabras del canto en orden para que todos canten juntos!",
+   "goal_art": "bg-music"
   },
   "math": {
    "name": {
@@ -29852,24 +29916,352 @@
     "D",
     "C"
    ],
+   "lines": [
+    {
+     "es": "Palabras, palabras, ¡a leer!",
+     "en": "Words and words, let's read today!"
+    },
+    {
+     "es": "Sonidos fuertes, ¡a escuchar!",
+     "en": "Strong sounds — hear what they say!"
+    },
+    {
+     "es": "Con ganas y con corazón,",
+     "en": "With heart and might, we learn and play —"
+    },
+    {
+     "es": "¡somos luchadores del salón!",
+     "en": "luchadores lead the way!"
+    }
+   ],
    "lineTimes": [
-    4.29,
-    8.57,
-    12.86,
-    17.14
+    1.0,
+    6.6,
+    12.2,
+    17.8
    ]
   },
   {
    "id": "song_fiesta",
    "kind": "song",
    "en": "Garden Fiesta",
-   "es": "Fiesta en el Jardín"
+   "es": "Fiesta en el Jardín",
+   "melody": [
+    "C",
+    "E",
+    "G",
+    "E",
+    "A",
+    "G",
+    "E",
+    "G",
+    "F",
+    "A",
+    "G",
+    "E",
+    "D",
+    "E",
+    "C",
+    "C"
+   ],
+   "lines": [
+    {
+     "es": "En el jardín hay una fiesta,",
+     "en": "In the garden there's a party,"
+    },
+    {
+     "es": "las flores bailan con el sol.",
+     "en": "the flowers dance with the sun."
+    },
+    {
+     "es": "Las abejas cantan bajito,",
+     "en": "The bees are humming softly,"
+    },
+    {
+     "es": "¡y todos cantamos esta canción!",
+     "en": "and we all sing this song!"
+    }
+   ],
+   "lineTimes": [
+    1.0,
+    6.6,
+    12.2,
+    17.8
+   ]
   },
   {
    "id": "song_sol",
    "kind": "song",
    "en": "The Sun Comes Up",
-   "es": "El Sol Sale"
+   "es": "El Sol Sale",
+   "melody": [
+    "C",
+    "D",
+    "E",
+    "G",
+    "E",
+    "D",
+    "C",
+    "D",
+    "E",
+    "G",
+    "A",
+    "G",
+    "E",
+    "D",
+    "C",
+    "C"
+   ],
+   "lines": [
+    {
+     "es": "El sol sale, buenos días,",
+     "en": "The sun comes up, good morning,"
+    },
+    {
+     "es": "pinta el cielo de color.",
+     "en": "it paints the sky with color."
+    },
+    {
+     "es": "Los pajaritos ya despiertan,",
+     "en": "The little birds are waking,"
+    },
+    {
+     "es": "¡a aprender con el corazón!",
+     "en": "let's learn with all our hearts!"
+    }
+   ],
+   "lineTimes": [
+    1.0,
+    6.6,
+    12.2,
+    17.8
+   ]
   }
- ]
+ ],
+ "science_standards": {
+  "strands": [
+   {
+    "id": "physical",
+    "en": "Physical Science",
+    "es": "Ciencias físicas",
+    "color": "#1565C0",
+    "lab": {
+     "en": "The Try-It Table",
+     "es": "La mesa de pruebas",
+     "q_en": "What would you push, pour, or drop first?",
+     "q_es": "¿Qué empujarías, verterías o soltarías primero?"
+    },
+    "grades": {
+     "K": [
+      {
+       "en": "Pushes and pulls",
+       "es": "Empujones y jalones"
+      },
+      {
+       "en": "Materials around us",
+       "es": "Materiales a nuestro alrededor"
+      }
+     ],
+     "1": [
+      {
+       "en": "Sound and vibration",
+       "es": "Sonido y vibración"
+      },
+      {
+       "en": "Light and shadows",
+       "es": "Luz y sombras"
+      }
+     ],
+     "2": [
+      {
+       "en": "Solids and liquids",
+       "es": "Sólidos y líquidos"
+      },
+      {
+       "en": "Materials that work",
+       "es": "Materiales que sirven"
+      }
+     ],
+     "3": [
+      {
+       "en": "Forces and magnets",
+       "es": "Fuerzas e imanes"
+      },
+      {
+       "en": "Motion and speed",
+       "es": "Movimiento y velocidad"
+      }
+     ],
+     "4": [
+      {
+       "en": "Energy and heat",
+       "es": "Energía y calor"
+      },
+      {
+       "en": "Simple circuits",
+       "es": "Circuitos simples"
+      }
+     ],
+     "5": [
+      {
+       "en": "Matter and mixtures",
+       "es": "Materia y mezclas"
+      },
+      {
+       "en": "Gravity pulls",
+       "es": "La gravedad jala"
+      }
+     ]
+    }
+   },
+   {
+    "id": "life",
+    "en": "Life Science",
+    "es": "Ciencias de la vida",
+    "color": "#2E7D32",
+    "lab": {
+     "en": "The Growing Corner",
+     "es": "El rincón que crece",
+     "q_en": "What living thing would you watch grow?",
+     "q_es": "¿Qué ser vivo mirarías crecer?"
+    },
+    "grades": {
+     "K": [
+      {
+       "en": "What plants need",
+       "es": "Lo que necesitan las plantas"
+      },
+      {
+       "en": "Animal homes",
+       "es": "Hogares de animales"
+      }
+     ],
+     "1": [
+      {
+       "en": "Animal body parts",
+       "es": "Partes del cuerpo animal"
+      },
+      {
+       "en": "How seeds travel",
+       "es": "Cómo viajan las semillas"
+      }
+     ],
+     "2": [
+      {
+       "en": "Habitats",
+       "es": "Los hábitats"
+      },
+      {
+       "en": "Life cycles",
+       "es": "Ciclos de vida"
+      }
+     ],
+     "3": [
+      {
+       "en": "Traits and families",
+       "es": "Rasgos y familias"
+      },
+      {
+       "en": "Fossils",
+       "es": "Los fósiles"
+      }
+     ],
+     "4": [
+      {
+       "en": "Senses and the brain",
+       "es": "Los sentidos y el cerebro"
+      },
+      {
+       "en": "Ecosystems",
+       "es": "Los ecosistemas"
+      }
+     ],
+     "5": [
+      {
+       "en": "Food webs",
+       "es": "Redes alimentarias"
+      },
+      {
+       "en": "The human body",
+       "es": "El cuerpo humano"
+      }
+     ]
+    }
+   },
+   {
+    "id": "earth",
+    "en": "Earth & Space",
+    "es": "Tierra y espacio",
+    "color": "#B34700",
+    "lab": {
+     "en": "The Sky Window",
+     "es": "La ventana al cielo",
+     "q_en": "What would you look for in the sky today?",
+     "q_es": "¿Qué buscarías hoy en el cielo?"
+    },
+    "grades": {
+     "K": [
+      {
+       "en": "Weather watching",
+       "es": "Observar el clima"
+      },
+      {
+       "en": "Seasons",
+       "es": "Las estaciones"
+      }
+     ],
+     "1": [
+      {
+       "en": "Sun, Moon and stars",
+       "es": "El Sol, la Luna y las estrellas"
+      },
+      {
+       "en": "Day patterns",
+       "es": "Patrones del día"
+      }
+     ],
+     "2": [
+      {
+       "en": "Land and water",
+       "es": "Tierra y agua"
+      },
+      {
+       "en": "Maps of our place",
+       "es": "Mapas de nuestro lugar"
+      }
+     ],
+     "3": [
+      {
+       "en": "Weather and climate",
+       "es": "Clima y tiempo"
+      },
+      {
+       "en": "Storm safety",
+       "es": "Seguridad en tormentas"
+      }
+     ],
+     "4": [
+      {
+       "en": "Rocks and soil",
+       "es": "Rocas y suelo"
+      },
+      {
+       "en": "How Earth changes",
+       "es": "Cómo cambia la Tierra"
+      }
+     ],
+     "5": [
+      {
+       "en": "Oceans and water",
+       "es": "Océanos y agua"
+      },
+      {
+       "en": "Space and gravity",
+       "es": "El espacio y la gravedad"
+      }
+     ]
+    }
+   }
+  ]
+ }
 }

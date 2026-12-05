@@ -6629,6 +6629,36 @@ async function readPinFails(ctx) {
   } catch {}
   return { count: 0, lockedUntil: 0 };
 }
+const SECRET_FAILS_KEY = "secret_picture_fails_v1";
+async function readSecretFails(ctx) {
+  const store = await getStore(ctx);
+  const raw = await store.metaGet(SECRET_FAILS_KEY);
+  try {
+    if (raw) {
+      const v = JSON.parse(raw);
+      if (v && typeof v === "object" && !Array.isArray(v))
+        return v;
+    }
+  } catch {}
+  return {};
+}
+function secretLockedUntil(all, studentId) {
+  const cur = all[studentId];
+  return cur && typeof cur.lockedUntil === "number" && cur.lockedUntil > Date.now() ? cur.lockedUntil : 0;
+}
+async function noteSecretFail(ctx, all, studentId) {
+  const cur = all[studentId] && typeof all[studentId].count === "number" ? all[studentId] : { count: 0, lockedUntil: 0 };
+  const count = cur.count + 1;
+  all[studentId] = { count, lockedUntil: count >= 5 ? Date.now() + 5 * 60 * 1000 : 0 };
+  await writeMeta(ctx, SECRET_FAILS_KEY, JSON.stringify(all));
+  return count >= 5 ? "locked" : "wrong";
+}
+async function clearSecretFails(ctx, all, studentId) {
+  if (all[studentId]) {
+    delete all[studentId];
+    await writeMeta(ctx, SECRET_FAILS_KEY, JSON.stringify(all));
+  }
+}
 async function notePinFail(ctx, fails, missReason) {
   const count = fails.count + 1;
   await writeMeta(ctx, TEACHER_FAILS_KEY, JSON.stringify({ count, lockedUntil: count >= 5 ? Date.now() + 5 * 60 * 1000 : 0 }));
@@ -6913,6 +6943,7 @@ function defaultState(lang, grade = "") {
     puntosTotal: 0,
     puntosBySkill: {},
     rayos: 20,
+    monedas: 0,
     sessionSeconds: 0,
     esRung: start ? start.esRung : 0,
     enRung: start ? start.enRung : 0,
@@ -7157,7 +7188,7 @@ var familyPeekSummary = object({
   scienceDone: array(string2())
 });
 var familyPeekResponse = object({
-  status: _enum(["ok", "wrong", "no-picture"]),
+  status: _enum(["ok", "wrong", "no-picture", "locked"]),
   summary: familyPeekSummary.nullable()
 });
 var assignmentOut = object({
@@ -12069,21 +12100,27 @@ var Actions = {
     }
   }),
   verifySecretPicture: defineAction({
-    description: "Check a tapped picture against the student's secret picture server-side; on success return the student's saved state for entry, on failure a plain not-ok.",
+    description: "Check a tapped picture against the student's secret picture server-side; on success return the student's saved state for entry, on failure a plain not-ok. Five wrong guesses lock the picture for five minutes (same policy as the teacher PIN); the response reason is \"\", \"wrong\" or \"locked\".",
     request: object({ studentId: string2().min(1).max(60), pictureId: string2().min(1).max(40) }),
-    response: object({ ok: boolean2(), student: studentOut.nullable() }),
+    response: object({ ok: boolean2(), student: studentOut.nullable(), reason: string2() }),
     privileged: [privileged.pgMode, privileged.pgQuery],
     async handler(ctx, args) {
       const store = await getStore(ctx);
       const r = await store.studentById(args.studentId);
       if (!r)
-        return { ok: false, student: null };
+        return { ok: false, student: null, reason: "wrong" };
       const radioMaster = await readRadioLeoMaster(ctx);
       if (!isSecretPictureId(r.secretPicture))
-        return { ok: true, student: studentRowOut(r, { teacher: false, radioMaster }) };
-      if (args.pictureId !== r.secretPicture)
-        return { ok: false, student: null };
-      return { ok: true, student: studentRowOut(r, { teacher: false, radioMaster }) };
+        return { ok: true, student: studentRowOut(r, { teacher: false, radioMaster }), reason: "" };
+      const fails = await readSecretFails(ctx);
+      if (secretLockedUntil(fails, args.studentId))
+        return { ok: false, student: null, reason: "locked" };
+      if (args.pictureId !== r.secretPicture) {
+        const reason = await noteSecretFail(ctx, fails, args.studentId);
+        return { ok: false, student: null, reason };
+      }
+      await clearSecretFails(ctx, fails, args.studentId);
+      return { ok: true, student: studentRowOut(r, { teacher: false, radioMaster }), reason: "" };
     }
   }),
   setSecretPicture: defineAction({
@@ -12115,8 +12152,14 @@ var Actions = {
         return { status: "wrong", summary: null };
       if (!isSecretPictureId(r.secretPicture))
         return { status: "no-picture", summary: null };
-      if (args.pictureId !== r.secretPicture)
-        return { status: "wrong", summary: null };
+      const fails = await readSecretFails(ctx);
+      if (secretLockedUntil(fails, args.studentId))
+        return { status: "locked", summary: null };
+      if (args.pictureId !== r.secretPicture) {
+        const reason = await noteSecretFail(ctx, fails, args.studentId);
+        return { status: reason, summary: null };
+      }
+      await clearSecretFails(ctx, fails, args.studentId);
       const st = parseState(r.stateJson);
       const numTrack = (src) => {
         const o = {};
@@ -12155,6 +12198,7 @@ var Actions = {
           },
           puntos: st.puntosTotal,
           rayos: st.rayos,
+          monedas: typeof st.monedas === "number" ? st.monedas : 0,
           battlesWon: st.battlesWon,
           belts: numTrack(st.belts),
           beltWins: numTrack(st.beltWins),

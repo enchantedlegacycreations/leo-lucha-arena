@@ -60,10 +60,38 @@
   var launchBtn = el("button", {
     id: "v16-teacher-launch", type: "button",
     "aria-label": "New teacher? Create your account — ¿Maestra nueva? Crea tu cuenta",
-    style: "position:fixed;right:14px;bottom:14px;z-index:9998;border:none;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(180deg,#2E7D32,#1B5E20);box-shadow:0 6px 20px rgba(0,0,0,.3);" + FONT,
+    style: "border:none;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(180deg,#2E7D32,#1B5E20);box-shadow:0 6px 20px rgba(0,0,0,.3);" + FONT,
     text: "🍎 ¿Maestra nueva? · New teacher?"
   });
   launchBtn.addEventListener("click", function () { openModal("claim"); });
+  /* Phase 2 item 49: the pill sits in a small cluster with a hide button,
+     so it can be collapsed to a round apple tab instead of covering page
+     content; the tab still opens the new-teacher door. */
+  var launchWrap = el("div", {
+    id: "v16-teacher-cluster",
+    style: "position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;align-items:center;gap:8px;"
+  });
+  var hideBtn = el("button", {
+    id: "v16-teacher-hide", type: "button",
+    "aria-label": "Hide this button \u2014 Ocultar este bot\u00F3n",
+    style: "width:38px;height:38px;flex:none;border:none;border-radius:999px;font-size:16px;font-weight:900;cursor:pointer;color:#fff;background:rgba(43,26,18,.72);box-shadow:0 4px 14px rgba(0,0,0,.3);" + FONT,
+    text: "\u2715"
+  });
+  var miniBtn = el("button", {
+    id: "v16-teacher-mini", type: "button",
+    "aria-label": "New teacher? Create your account \u2014 \u00BFMaestra nueva? Crea tu cuenta",
+    style: "display:none;width:52px;height:52px;flex:none;border:none;border-radius:999px;font-size:24px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#2E7D32,#1B5E20);box-shadow:0 6px 20px rgba(0,0,0,.3);" + FONT,
+    text: "\uD83C\uDF4E"
+  });
+  hideBtn.addEventListener("click", function () {
+    launchBtn.style.display = "none";
+    hideBtn.style.display = "none";
+    miniBtn.style.display = "block";
+  });
+  miniBtn.addEventListener("click", function () { openModal("claim"); });
+  launchWrap.appendChild(launchBtn);
+  launchWrap.appendChild(hideBtn);
+  launchWrap.appendChild(miniBtn);
 
   function msg(node, text, color) {
     node.textContent = text || "";
@@ -228,14 +256,14 @@
 
   function mount() {
     document.body.appendChild(modal);
-    document.body.appendChild(launchBtn);
+    document.body.appendChild(launchWrap);
     /* If a teacher session is already valid, the dashboard is open — keep
        the welcome screen clean and hide the new-teacher door. */
     var tok = "";
     try { tok = window.sessionStorage.getItem("arena.teacherToken") || ""; } catch (e) {}
     if (tok) {
       call("verifyTeacherSession", { token: tok }).then(function (r) {
-        if (r && r.valid) launchBtn.style.display = "none";
+        if (r && r.valid) launchWrap.style.display = "none";
       }).catch(function () {});
     }
   }
