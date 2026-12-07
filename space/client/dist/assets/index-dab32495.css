@@ -78,3 +78,258 @@
 @media (max-height: 860px){
 #dj-station>div:first-of-type{height:7rem}
 }
+
+/* Arena v22 Phase B — fit-to-screen completion (2026-12-05).
+   Change-list items 2 + 35, second pass: every game screen fits ONE
+   viewport at real Chromebook sizes WITH browser chrome (usable
+   heights ~658 / ~610 / ~510). No text is ever shrunk; context cards
+   step aside only while a question is open (v21 science precedent). */
+
+/* Battles — deeper tiers on the v21 two-column stage. */
+@media (max-height:700px){
+.rope-stage .stagger{gap:.5rem}
+.rope-stage>.max-w-xl{padding:.5rem}
+}
+@media (max-height:620px){
+.rope-stage .stagger button{padding-top:.375rem;padding-bottom:.375rem}
+}
+@media (max-height:560px){
+.rope-stage>div:not([class])>div:has(>.stagger){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:.75rem;align-items:start}
+.rope-stage .medallion-soft{max-height:4rem}
+}
+
+/* Word games — Forest word game + Highlands mission game. */
+@media (max-height:860px){
+.scene-wrap:has(.v21-fit-wordgame)>div>header{padding-top:.375rem;padding-bottom:.375rem}
+}
+@media (max-height:700px){
+.v21-fit-wordgame .grid button{padding-top:.5rem;padding-bottom:.5rem}
+}
+@media (max-height:620px){
+.v21-fit-wordgame .grid{gap:.5rem}
+.v21-fit-wordgame .grid button{padding-top:.375rem;padding-bottom:.375rem}
+}
+@media (max-height:560px){
+.v21-fit-wordgame>div:has(>.stagger){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:.75rem;align-items:start}
+}
+
+/* Atrapa Rayos — the falling-bolt board steps down. */
+@media (max-height:860px){
+.scene-wrap:has(.v22-atrapa-board)>div{padding-bottom:1rem}
+}
+@media (max-height:700px){.v22-atrapa-board{height:22.5rem}}
+@media (max-height:620px){.v22-atrapa-board{height:18.75rem}}
+
+/* Area intro modals (science/forest/highlands share the vk modal):
+   the picture frame steps down so each step fits one screen. */
+@media (max-height:700px){.v22-sci-frame{height:10rem}}
+@media (max-height:620px){.v22-sci-frame{height:8rem}}
+
+/* Sentence Builder — the four word banks go 2-up, then 4-up. */
+@media (max-height:860px){
+.v22-frases-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-height:620px) and (min-width:900px){
+.v22-frases-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Hosted games — Tesoro / Clasico / Carrera student screens. */
+@media (max-height:860px){
+.scene-wrap:has(.v22-hosted-game)>div{padding-bottom:1rem}
+.scene-wrap:has(.v22-hosted-game)>div>header{padding-top:.375rem;padding-bottom:.375rem}
+.v22-hosted-game{padding:.75rem}
+.v22-letterpad button{min-height:2.75rem}
+}
+@media (max-height:700px){
+.v22-hosted-context{display:none}
+.v22-letterpad button{min-height:2.5rem}
+}
+@media (max-height:620px){
+.v22-hosted-game .stagger{gap:.5rem}
+}
+
+/* DJ Station — rhythm pads 4-up on wide short screens, then down. */
+@media (max-height:860px) and (min-width:1000px){
+#dj-station .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-height:700px){
+#dj-station .grid button{min-height:4rem}
+}
+
+/* Arena v22 Phase B — fit-to-screen completion II (2026-12-05).
+   Round II, from the per-screen parts dumps (work/fit/walk5-6.log):
+   the screens round I could not reach — hosted joins, the Sentence
+   Builder, the story reader, the Fast Facts picker — plus the DJ
+   dancers. No text is ever shrunk. */
+
+/* Hosted joins: the game-art row steps down; the letter pad goes 9-up
+   so its five rows become three; the code input steps down last. */
+@media (max-height:700px){
+.v22-join-art>*{max-height:6rem}
+.v22-letterpad .grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:.375rem}
+}
+@media (max-height:620px){
+.v22-join-art>*{max-height:4.5rem}
+.v22-hosted-game input{min-height:3rem}
+}
+
+/* Hosted questions: the prompt card and choice buttons step down. */
+@media (max-height:620px){
+.v22-hosted-game .anim-pop{padding-top:.625rem;padding-bottom:.625rem}
+.v22-hosted-game .stagger button{padding-top:.375rem;padding-bottom:.375rem}
+}
+
+/* Sentence Builder: page padding + header reclaimed; the instruction
+   card and the sentence paper tighten. */
+@media (max-height:860px){
+.scene-wrap:has(.v22-frases-grid)>div{padding-bottom:1rem}
+.scene-wrap:has(.v22-frases-grid)>div>header{padding-top:.375rem;padding-bottom:.375rem}
+}
+@media (max-height:700px){
+.scene-wrap:has(.v22-frases-grid)>div>p.frost-card{padding:.75rem;margin-bottom:.5rem}
+}
+@media (max-height:620px){
+.scene-wrap:has(.v22-frases-grid) .paper-card{min-height:3.5rem}
+.v22-frases-grid>section{padding:.5rem}
+}
+
+/* Story reader: page padding + header reclaimed; the page card, its
+   art row and the record card step down. */
+@media (max-height:860px){
+.scene-wrap:has(.v22-reader-page)>div{padding-bottom:1rem}
+.scene-wrap:has(.v22-reader-page)>div>header{padding-top:.375rem;padding-bottom:.375rem}
+}
+@media (max-height:700px){
+.v22-reader-page{padding:.75rem}
+}
+@media (max-height:620px){
+.v22-reader-page>div:first-child{height:3rem;overflow:hidden}
+.scene-wrap:has(.v22-reader-page) .frost-card{padding:.5rem}
+}
+
+/* Fast Facts picker: page padding + header reclaimed; the four
+   operations go 4-up and the mixed button steps down. */
+@media (max-height:860px){
+.scene-wrap:has(.v22-ff-ops)>div{padding-bottom:1rem}
+.scene-wrap:has(.v22-ff-ops)>div>header{padding-top:.375rem;padding-bottom:.375rem}
+}
+@media (max-height:700px) and (min-width:900px){
+.v22-ff-ops{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v22-ff-ops+button{min-height:3.5rem}
+}
+
+/* Word games: the card's last padding step at the shortest tier. */
+@media (max-height:620px){
+.v21-fit-wordgame{padding:.5rem}
+}
+
+/* DJ Station: the dancing medallions step down; the booth art takes
+   its last step at the shortest tier. */
+@media (max-height:700px){
+#dj-station .medallion-soft{max-height:5.5rem}
+}
+@media (max-height:620px){
+#dj-station>div:first-of-type{height:6rem}
+}
+
+/* Arena v22 Phase C — kid-UI sweep (2026-12-05).
+   Hooks added by patch-v22-c2.py. Sized-to-content, picture-led rules
+   for items 13/14/15/16/19/20/22/26/30/31. No text is ever shrunk. */
+
+/* Item 16: back buttons — bright can't-miss treatment on ANY background
+   art: cream outline + red ring + deep border + drop shadow, larger
+   type. The button's own theme fill stays; the ring is what reads
+   against busy paintings. */
+.v22-backbtn{outline:3px solid #FFF6E5;box-shadow:0 0 0 6px #C1272D,0 10px 22px rgba(43,26,18,.45);border:3px solid #7F1D1D;font-size:1.25rem}
+
+/* Items 13+20: the shared tab-card grid — every card in a row stretches
+   to ONE size; a card with a Listen row and a card without end up the
+   same height, art included. */
+.v22-cardgrid{align-items:stretch}
+.v22-cardgrid>*{min-width:0}
+.v22-cardgrid>div{display:flex;flex-direction:column}
+.v22-cardgrid>div>button{flex:1 1 auto}
+
+/* Item 13: Explore — when the GLAD banner is on the page (Explore tab
+   only), the four door cards step their art down and the grid tightens
+   so all 4 doors fit together on one screen. */
+.scene-wrap:has(.v22-glad) .v22-cardgrid{gap:.75rem}
+.scene-wrap:has(.v22-glad) .v22-cardgrid .land-art-img{height:10rem}
+
+/* Item 15: GLAD banner — warm frame so the picture-led banner carries
+   the home top area. */
+.v22-glad{border:4px solid #FFF6E5;box-shadow:0 10px 24px rgba(232,135,12,.4)}
+
+/* Item 19: Brave Word + assignment banners sized to their content —
+   no full-width empty slabs. */
+.v22-braveword{width:fit-content;max-width:100%}
+.v22-assign{width:fit-content;max-width:100%}
+
+/* Item 22: home Play Corner card takes the SAME cell size as the
+   Play/Explore door cards (half the home grid row at sm+). */
+@media (min-width:640px){
+.v22-home-playcorner{width:calc(50% - 12px)}
+}
+
+/* Item 22: Play Corner banner — warm play gradient behind the painting
+   and words (the banner itself now shows bg-playcorner). */
+.v22-playcorner-banner{background:linear-gradient(165deg,#E1BEE7,#F3E5F5 60%,#FFF8E1)}
+
+/* Item 26: Start Mission bar sized to its content and centered, with
+   the mission's scene picture inside (bundle patch c2). */
+.v22-startmission{width:fit-content;max-width:100%;margin-inline:auto;display:block}
+
+/* Item 30: Phonics Forest track bars fit the viewport — children may
+   shrink, nothing runs off the right edge, no sideways scrolling. */
+.v22-trackbars{max-width:100%}
+.v22-trackbars>*{min-width:0;overflow:hidden}
+
+/* Item 31: Forest Path stops — the current stop glows gold; locked
+   stops sit under a fog veil. */
+.v22-stop-current{box-shadow:0 0 0 4px #F5B301,0 0 22px 6px rgba(245,179,1,.55)}
+.v22-stop-locked{position:relative}
+.v22-stop-locked::after{content:"";position:absolute;inset:0;border-radius:1rem;background:linear-gradient(180deg,rgba(226,232,240,.5),rgba(226,232,240,.18));pointer-events:none}
+
+/* ===== v22 Phase E — Music Corner (items 39/43) =====
+   Piano black keys: a visual overlay row across the top of the white
+   keys (pointer-events none; the white keys stay the playable ones). */
+.v22-blackkeys{position:absolute;top:0;left:0;right:0;height:56%;pointer-events:none;z-index:2}
+.v22-bk{position:absolute;top:0;width:7%;height:100%;background:linear-gradient(180deg,#4A3226,#2B1A12);border-radius:0 0 6px 6px;box-shadow:0 3px 5px rgba(0,0,0,.35)}
+/* The next note a kid must tap glows can't-miss (item 39). */
+.v22-next{animation:v22nextglow .75s ease-in-out infinite alternate}
+@keyframes v22nextglow{from{filter:brightness(1) saturate(1)}to{filter:brightness(1.38) saturate(1.5)}}
+/* Güiro: ridged body you scrape (item 43). */
+.v22-guiro{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 6px,transparent 6px 14px)}
+/* Maracas + tambourine: shake on tap (item 43's interaction grammar). */
+.v22-shakebtn:active{animation:v22shake .3s ease-in-out}
+@keyframes v22shake{0%{transform:rotate(0deg)}25%{transform:rotate(-7deg) translateY(-3px)}55%{transform:rotate(6deg)}80%{transform:rotate(-4deg) translateY(-2px)}100%{transform:rotate(0deg)}}
+/* Violin fingerboard: four string lines behind the note positions. */
+.v22-strings{background-image:repeating-linear-gradient(180deg,transparent 0 26px,rgba(255,235,200,.4) 26px 28px,transparent 28px 54px)}
+
+/* Arena v22 Phase F — battles, guidance, Bridges, science lab */
+@keyframes v22attack{0%{transform:translateX(0) scale(1)}35%{transform:translateX(16px) scale(1.1) rotate(-3deg)}60%{transform:translateX(10px) scale(1.04)}100%{transform:translateX(0) scale(1)}}
+.v22-attack{animation:v22attack .7s ease-out}
+@keyframes v22hitshake{0%,100%{transform:translateX(0)}18%{transform:translateX(-9px) rotate(-2deg)}38%{transform:translateX(8px)}58%{transform:translateX(-6px) rotate(2deg)}78%{transform:translateX(4px)}}
+.v22-hitshake{animation:v22hitshake .68s ease-out}
+@keyframes v22cheer{0%{transform:translateY(0)}30%{transform:translateY(-14px) scale(1.06)}55%{transform:translateY(0)}75%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.v22-cheer{animation:v22cheer .7s ease-out}
+@keyframes v22point{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.18)}}
+.v22-demo-hand{display:block;font-size:30px;line-height:1;animation:v22point .9s ease-in-out infinite}
+.v22-demo-lit{box-shadow:0 0 0 4px #F5B301,0 10px 22px rgba(74,42,10,.28);transform:scale(1.045)}
+.v22-demo-card{transition:transform .35s ease,box-shadow .35s ease}
+.v22-bridges{border-top:10px solid transparent;border-image:repeating-linear-gradient(45deg,#F5B301 0 16px,#C1272D 16px 32px) 10}
+@keyframes v22erupt{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.05)}60%{transform:rotate(3deg) scale(1.1)}}
+.v22-erupt{animation:v22erupt .6s ease-in-out 2}
+
+/* Arena v22 Phase H — science lab completion */
+@keyframes v22vib{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes v22vibB{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.v22-vib{animation:v22vib .18s linear 6}
+.v22-vib2{animation:v22vibB .18s linear 6}
+@keyframes v22vibslow{0%,100%{transform:scale(1)}30%{transform:scale(1.12) rotate(-2deg)}60%{transform:scale(1.05) rotate(2deg)}}
+@keyframes v22vibslowB{0%,100%{transform:scale(1)}30%{transform:scale(1.12) rotate(-2deg)}60%{transform:scale(1.05) rotate(2deg)}}
+.v22-vib-slow{animation:v22vibslow .7s ease-in-out 2}
+.v22-vib-slow2{animation:v22vibslowB .7s ease-in-out 2}
+.v22-glow{filter:drop-shadow(0 0 16px #FFC107) drop-shadow(0 0 34px #FFECB3)}
+@keyframes v22pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.v22-pop{animation:v22pop .5s ease-out}

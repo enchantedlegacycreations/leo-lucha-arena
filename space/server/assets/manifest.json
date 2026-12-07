@@ -54764,5 +54764,1166 @@
 "voice": "vsco2-sample",
 "speed": 100,
 "file": "clips/dj_loop_bass.mp3"
+},
+{
+"id": "out_135_credits_en",
+"lang": "en",
+"say": "\"One, Three, Five, HELP!\" by Kuzhali Manickavel, illustrated by Sonal Gupta Vaswani. Originally published by Pratham Books on StoryWeaver. © Pratham Books, 2018. CC BY 4.0. Abridged, with a Spanish translation and new illustrations for this edition.",
+"show": "\"One, Three, Five, HELP!\" by Kuzhali Manickavel, illustrated by Sonal Gupta Vaswani. Originally published by Pratham Books on StoryWeaver. © Pratham Books, 2018. CC BY 4.0. Abridged, with a Spanish translation and new illustrations for this edition.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_credits_en.mp3"
+},
+{
+"id": "out_135_credits_es",
+"lang": "es",
+"say": "«¡Uno, tres, cinco, ayuda!», de Kuzhali Manickavel, ilustrado por Sonal Gupta Vaswani. Publicado originalmente por Pratham Books en StoryWeaver. © Pratham Books, 2018. CC BY 4.0. Versión abreviada, con traducción al español e ilustraciones nuevas para esta edición.",
+"show": "«¡Uno, tres, cinco, ayuda!», de Kuzhali Manickavel, ilustrado por Sonal Gupta Vaswani. Publicado originalmente por Pratham Books en StoryWeaver. © Pratham Books, 2018. CC BY 4.0. Versión abreviada, con traducción al español e ilustraciones nuevas para esta edición.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_credits_es.mp3"
+},
+{
+"id": "out_135_p0_en",
+"lang": "en",
+"say": "The coconut beetle loves to count. He is counting petals now. One, two, three, four — THUMP!",
+"show": "The coconut beetle loves to count. He is counting petals now. One, two, three, four — THUMP!",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_p0_en.mp3"
+},
+{
+"id": "out_135_p0_es",
+"lang": "es",
+"say": "Al escarabajo del coco le encanta contar. Está contando pétalos. Uno, dos, tres, cuatro… ¡PUM!",
+"show": "Al escarabajo del coco le encanta contar. Está contando pétalos. Uno, dos, tres, cuatro… ¡PUM!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_p0_es.mp3"
+},
+{
+"id": "out_135_p1_en",
+"lang": "en",
+"say": "\"Ladybug!\" he shouts. \"Can you flip me over, please?\" The ladybug pushes and huffs and puffs. But she can't flip the coconut beetle over.",
+"show": "\"Ladybug!\" he shouts. \"Can you flip me over, please?\" The ladybug pushes and huffs and puffs. But she can't flip the coconut beetle over.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_p1_en.mp3"
+},
+{
+"id": "out_135_p1_es",
+"lang": "es",
+"say": "—¡Mariquita! —grita—. ¿Puedes voltearme, por favor? La mariquita empuja y sopla y resopla. Pero no puede voltear al escarabajo del coco.",
+"show": "—¡Mariquita! —grita—. ¿Puedes voltearme, por favor? La mariquita empuja y sopla y resopla. Pero no puede voltear al escarabajo del coco.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_p1_es.mp3"
+},
+{
+"id": "out_135_p2_en",
+"lang": "en",
+"say": "\"Cicadas!\" she calls out. Three cicadas come to help. The coconut beetle counts his friends. \"One, two, three, four. Four is an even number!\" Four insects push and huff and puff. But they can't flip him over.",
+"show": "\"Cicadas!\" she calls out. Three cicadas come to help. The coconut beetle counts his friends. \"One, two, three, four. Four is an even number!\" Four insects push and huff and puff. But they can't flip him over.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_p2_en.mp3"
+},
+{
+"id": "out_135_p2_es",
+"lang": "es",
+"say": "—¡Cigarras! —llama ella. Tres cigarras vienen a ayudar. El escarabajo cuenta a sus amigos: «Uno, dos, tres, cuatro. ¡El cuatro es un número par!». Cuatro insectos empujan y soplan y resoplan. Pero no pueden voltearlo.",
+"show": "—¡Cigarras! —llama ella. Tres cigarras vienen a ayudar. El escarabajo cuenta a sus amigos: «Uno, dos, tres, cuatro. ¡El cuatro es un número par!». Cuatro insectos empujan y soplan y resoplan. Pero no pueden voltearlo.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_p2_es.mp3"
+},
+{
+"id": "out_135_p3_en",
+"lang": "en",
+"say": "\"Lily moths!\" calls the ladybug. Five lily moths come to help. \"Nine of you to help me. Nine is an odd number!\" Nine insects push and huff and puff. But they can't flip him over.",
+"show": "\"Lily moths!\" calls the ladybug. Five lily moths come to help. \"Nine of you to help me. Nine is an odd number!\" Nine insects push and huff and puff. But they can't flip him over.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_p3_en.mp3"
+},
+{
+"id": "out_135_p3_es",
+"lang": "es",
+"say": "—¡Polillas de lirio! —llama la mariquita. Cinco polillas vienen a ayudar. «Nueve para ayudarme. ¡El nueve es un número impar!». Nueve insectos empujan y soplan y resoplan. Pero no pueden voltearlo.",
+"show": "—¡Polillas de lirio! —llama la mariquita. Cinco polillas vienen a ayudar. «Nueve para ayudarme. ¡El nueve es un número impar!». Nueve insectos empujan y soplan y resoplan. Pero no pueden voltearlo.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_p3_es.mp3"
+},
+{
+"id": "out_135_p4_en",
+"lang": "en",
+"say": "Seven jumping spiders come to help. TUP TUP TUP. \"Now there are sixteen. Sixteen is an even number!\" Sixteen friends push and huff and PUFF. But they can't flip him over.",
+"show": "Seven jumping spiders come to help. TUP TUP TUP. \"Now there are sixteen. Sixteen is an even number!\" Sixteen friends push and huff and PUFF. But they can't flip him over.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_p4_en.mp3"
+},
+{
+"id": "out_135_p4_es",
+"lang": "es",
+"say": "Siete arañas saltarinas vienen a ayudar. TUP, TUP, TUP. «Ahora son dieciséis. ¡El dieciséis es un número par!». Dieciséis amigos empujan y soplan y RESOPLAN. Pero no pueden voltearlo.",
+"show": "Siete arañas saltarinas vienen a ayudar. TUP, TUP, TUP. «Ahora son dieciséis. ¡El dieciséis es un número par!». Dieciséis amigos empujan y soplan y RESOPLAN. Pero no pueden voltearlo.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_p4_es.mp3"
+},
+{
+"id": "out_135_p5_en",
+"lang": "en",
+"say": "\"Call the lacewings!\" shouts the ladybug. Nine lacewings come to help. \"That makes twenty-five — an ODD number!\" Twenty-five friends PUSH and HUFF and PUFF and… FLIP! At last, they flip over the coconut beetle!",
+"show": "\"Call the lacewings!\" shouts the ladybug. Nine lacewings come to help. \"That makes twenty-five — an ODD number!\" Twenty-five friends PUSH and HUFF and PUFF and… FLIP! At last, they flip over the coconut beetle!",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_p5_en.mp3"
+},
+{
+"id": "out_135_p5_es",
+"lang": "es",
+"say": "—¡Llamen a las crisopas! —grita la mariquita. Nueve crisopas vienen a ayudar. «¡Ahora son veinticinco: un número IMPAR!». Veinticinco amigos EMPUJAN y SOPLAN y RESOPLAN y… ¡SE VOLTEÓ! ¡Por fin voltearon al escarabajo del coco!",
+"show": "—¡Llamen a las crisopas! —grita la mariquita. Nueve crisopas vienen a ayudar. «¡Ahora son veinticinco: un número IMPAR!». Veinticinco amigos EMPUJAN y SOPLAN y RESOPLAN y… ¡SE VOLTEÓ! ¡Por fin voltearon al escarabajo del coco!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_p5_es.mp3"
+},
+{
+"id": "out_135_q0_en",
+"lang": "en",
+"say": "Is four an even number or an odd number?",
+"show": "Is four an even number or an odd number?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q0_en.mp3"
+},
+{
+"id": "out_135_q0_es",
+"lang": "es",
+"say": "¿El cuatro es un número par o impar?",
+"show": "¿El cuatro es un número par o impar?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q0_es.mp3"
+},
+{
+"id": "out_135_q0c0_en",
+"lang": "en",
+"say": "Even",
+"show": "Even",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q0c0_en.mp3"
+},
+{
+"id": "out_135_q0c0_es",
+"lang": "es",
+"say": "Par",
+"show": "Par",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q0c0_es.mp3"
+},
+{
+"id": "out_135_q0c1_en",
+"lang": "en",
+"say": "Odd",
+"show": "Odd",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q0c1_en.mp3"
+},
+{
+"id": "out_135_q0c1_es",
+"lang": "es",
+"say": "Impar",
+"show": "Impar",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q0c1_es.mp3"
+},
+{
+"id": "out_135_q0c2_en",
+"lang": "en",
+"say": "Neither",
+"show": "Neither",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q0c2_en.mp3"
+},
+{
+"id": "out_135_q0c2_es",
+"lang": "es",
+"say": "Ninguno",
+"show": "Ninguno",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q0c2_es.mp3"
+},
+{
+"id": "out_135_q1_en",
+"lang": "en",
+"say": "How many friends pushed at the very end?",
+"show": "How many friends pushed at the very end?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q1_en.mp3"
+},
+{
+"id": "out_135_q1_es",
+"lang": "es",
+"say": "¿Cuántos amigos empujaron al final?",
+"show": "¿Cuántos amigos empujaron al final?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q1_es.mp3"
+},
+{
+"id": "out_135_q1c0_en",
+"lang": "en",
+"say": "Nine",
+"show": "Nine",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q1c0_en.mp3"
+},
+{
+"id": "out_135_q1c0_es",
+"lang": "es",
+"say": "Nueve",
+"show": "Nueve",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q1c0_es.mp3"
+},
+{
+"id": "out_135_q1c1_en",
+"lang": "en",
+"say": "Sixteen",
+"show": "Sixteen",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q1c1_en.mp3"
+},
+{
+"id": "out_135_q1c1_es",
+"lang": "es",
+"say": "Dieciséis",
+"show": "Dieciséis",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q1c1_es.mp3"
+},
+{
+"id": "out_135_q1c2_en",
+"lang": "en",
+"say": "Twenty-five",
+"show": "Twenty-five",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_q1c2_en.mp3"
+},
+{
+"id": "out_135_q1c2_es",
+"lang": "es",
+"say": "Veinticinco",
+"show": "Veinticinco",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_q1c2_es.mp3"
+},
+{
+"id": "out_135_w0_en",
+"lang": "en",
+"say": "count",
+"show": "count",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_w0_en.mp3"
+},
+{
+"id": "out_135_w0_es",
+"lang": "es",
+"say": "contar",
+"show": "contar",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_w0_es.mp3"
+},
+{
+"id": "out_135_w1_en",
+"lang": "en",
+"say": "even",
+"show": "even",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_w1_en.mp3"
+},
+{
+"id": "out_135_w1_es",
+"lang": "es",
+"say": "par",
+"show": "par",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_w1_es.mp3"
+},
+{
+"id": "out_135_w2_en",
+"lang": "en",
+"say": "odd",
+"show": "odd",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_w2_en.mp3"
+},
+{
+"id": "out_135_w2_es",
+"lang": "es",
+"say": "impar",
+"show": "impar",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_w2_es.mp3"
+},
+{
+"id": "out_135_w3_en",
+"lang": "en",
+"say": "flip",
+"show": "flip",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_135_w3_en.mp3"
+},
+{
+"id": "out_135_w3_es",
+"lang": "es",
+"say": "voltear",
+"show": "voltear",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_135_w3_es.mp3"
+},
+{
+"id": "out_howmany_credits_en",
+"lang": "en",
+"say": "\"How Many?\" by Clare Verbeek, Thembani Dladla and Zanele Buthelezi, illustrated by Sandra McDougall. Originally published by the African Storybook Initiative on StoryWeaver. © African Storybook Initiative, 2007. CC BY 4.0. Spanish translation and new illustrations for this edition.",
+"show": "\"How Many?\" by Clare Verbeek, Thembani Dladla and Zanele Buthelezi, illustrated by Sandra McDougall. Originally published by the African Storybook Initiative on StoryWeaver. © African Storybook Initiative, 2007. CC BY 4.0. Spanish translation and new illustrations for this edition.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_credits_en.mp3"
+},
+{
+"id": "out_howmany_credits_es",
+"lang": "es",
+"say": "«¿Cuántos hay?», de Clare Verbeek, Thembani Dladla y Zanele Buthelezi, ilustrado por Sandra McDougall. Publicado originalmente por African Storybook Initiative en StoryWeaver. © African Storybook Initiative, 2007. CC BY 4.0. Traducción al español e ilustraciones nuevas para esta edición.",
+"show": "«¿Cuántos hay?», de Clare Verbeek, Thembani Dladla y Zanele Buthelezi, ilustrado por Sandra McDougall. Publicado originalmente por African Storybook Initiative en StoryWeaver. © African Storybook Initiative, 2007. CC BY 4.0. Traducción al español e ilustraciones nuevas para esta edición.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_credits_es.mp3"
+},
+{
+"id": "out_howmany_p0_en",
+"lang": "en",
+"say": "How many legs do two ladybirds have?",
+"show": "How many legs do two ladybirds have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_p0_en.mp3"
+},
+{
+"id": "out_howmany_p0_es",
+"lang": "es",
+"say": "¿Cuántas patas tienen dos mariquitas?",
+"show": "¿Cuántas patas tienen dos mariquitas?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_p0_es.mp3"
+},
+{
+"id": "out_howmany_p1_en",
+"lang": "en",
+"say": "How many wings do four birds have?",
+"show": "How many wings do four birds have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_p1_en.mp3"
+},
+{
+"id": "out_howmany_p1_es",
+"lang": "es",
+"say": "¿Cuántas alas tienen cuatro pájaros?",
+"show": "¿Cuántas alas tienen cuatro pájaros?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_p1_es.mp3"
+},
+{
+"id": "out_howmany_p2_en",
+"lang": "en",
+"say": "How many trunks do five elephants have?",
+"show": "How many trunks do five elephants have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_p2_en.mp3"
+},
+{
+"id": "out_howmany_p2_es",
+"lang": "es",
+"say": "¿Cuántas trompas tienen cinco elefantes?",
+"show": "¿Cuántas trompas tienen cinco elefantes?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_p2_es.mp3"
+},
+{
+"id": "out_howmany_p3_en",
+"lang": "en",
+"say": "How many ears do seven dogs have?",
+"show": "How many ears do seven dogs have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_p3_en.mp3"
+},
+{
+"id": "out_howmany_p3_es",
+"lang": "es",
+"say": "¿Cuántas orejas tienen siete perros?",
+"show": "¿Cuántas orejas tienen siete perros?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_p3_es.mp3"
+},
+{
+"id": "out_howmany_p4_en",
+"lang": "en",
+"say": "How many eyes do six cats have?",
+"show": "How many eyes do six cats have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_p4_en.mp3"
+},
+{
+"id": "out_howmany_p4_es",
+"lang": "es",
+"say": "¿Cuántos ojos tienen seis gatos?",
+"show": "¿Cuántos ojos tienen seis gatos?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_p4_es.mp3"
+},
+{
+"id": "out_howmany_p5_en",
+"lang": "en",
+"say": "How many legs does one worm have?",
+"show": "How many legs does one worm have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_p5_en.mp3"
+},
+{
+"id": "out_howmany_p5_es",
+"lang": "es",
+"say": "¿Cuántas patas tiene un gusano?",
+"show": "¿Cuántas patas tiene un gusano?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_p5_es.mp3"
+},
+{
+"id": "out_howmany_q0_en",
+"lang": "en",
+"say": "How many legs does one worm have?",
+"show": "How many legs does one worm have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q0_en.mp3"
+},
+{
+"id": "out_howmany_q0_es",
+"lang": "es",
+"say": "¿Cuántas patas tiene un gusano?",
+"show": "¿Cuántas patas tiene un gusano?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q0_es.mp3"
+},
+{
+"id": "out_howmany_q0c0_en",
+"lang": "en",
+"say": "None — zero!",
+"show": "None — zero!",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q0c0_en.mp3"
+},
+{
+"id": "out_howmany_q0c0_es",
+"lang": "es",
+"say": "¡Ninguna — cero!",
+"show": "¡Ninguna — cero!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q0c0_es.mp3"
+},
+{
+"id": "out_howmany_q0c1_en",
+"lang": "en",
+"say": "Two",
+"show": "Two",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q0c1_en.mp3"
+},
+{
+"id": "out_howmany_q0c1_es",
+"lang": "es",
+"say": "Dos",
+"show": "Dos",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q0c1_es.mp3"
+},
+{
+"id": "out_howmany_q0c2_en",
+"lang": "en",
+"say": "Six",
+"show": "Six",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q0c2_en.mp3"
+},
+{
+"id": "out_howmany_q0c2_es",
+"lang": "es",
+"say": "Seis",
+"show": "Seis",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q0c2_es.mp3"
+},
+{
+"id": "out_howmany_q1_en",
+"lang": "en",
+"say": "How many wings do four birds have?",
+"show": "How many wings do four birds have?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q1_en.mp3"
+},
+{
+"id": "out_howmany_q1_es",
+"lang": "es",
+"say": "¿Cuántas alas tienen cuatro pájaros?",
+"show": "¿Cuántas alas tienen cuatro pájaros?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q1_es.mp3"
+},
+{
+"id": "out_howmany_q1c0_en",
+"lang": "en",
+"say": "Four",
+"show": "Four",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q1c0_en.mp3"
+},
+{
+"id": "out_howmany_q1c0_es",
+"lang": "es",
+"say": "Cuatro",
+"show": "Cuatro",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q1c0_es.mp3"
+},
+{
+"id": "out_howmany_q1c1_en",
+"lang": "en",
+"say": "Eight",
+"show": "Eight",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q1c1_en.mp3"
+},
+{
+"id": "out_howmany_q1c1_es",
+"lang": "es",
+"say": "Ocho",
+"show": "Ocho",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q1c1_es.mp3"
+},
+{
+"id": "out_howmany_q1c2_en",
+"lang": "en",
+"say": "Six",
+"show": "Six",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_q1c2_en.mp3"
+},
+{
+"id": "out_howmany_q1c2_es",
+"lang": "es",
+"say": "Seis",
+"show": "Seis",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_q1c2_es.mp3"
+},
+{
+"id": "out_howmany_w0_en",
+"lang": "en",
+"say": "legs",
+"show": "legs",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_w0_en.mp3"
+},
+{
+"id": "out_howmany_w0_es",
+"lang": "es",
+"say": "patas",
+"show": "patas",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_w0_es.mp3"
+},
+{
+"id": "out_howmany_w1_en",
+"lang": "en",
+"say": "wings",
+"show": "wings",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_w1_en.mp3"
+},
+{
+"id": "out_howmany_w1_es",
+"lang": "es",
+"say": "alas",
+"show": "alas",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_w1_es.mp3"
+},
+{
+"id": "out_howmany_w2_en",
+"lang": "en",
+"say": "ears",
+"show": "ears",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_w2_en.mp3"
+},
+{
+"id": "out_howmany_w2_es",
+"lang": "es",
+"say": "orejas",
+"show": "orejas",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_w2_es.mp3"
+},
+{
+"id": "out_howmany_w3_en",
+"lang": "en",
+"say": "eyes",
+"show": "eyes",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_howmany_w3_en.mp3"
+},
+{
+"id": "out_howmany_w3_es",
+"lang": "es",
+"say": "ojos",
+"show": "ojos",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_howmany_w3_es.mp3"
+},
+{
+"id": "out_sun_credits_en",
+"lang": "en",
+"say": "\"Hello, Sun!\" by Rajiv Eipe. Originally published by Pratham Books on StoryWeaver. © Pratham Books, 2022. CC BY 4.0. Spanish translation and new illustrations for this edition.",
+"show": "\"Hello, Sun!\" by Rajiv Eipe. Originally published by Pratham Books on StoryWeaver. © Pratham Books, 2022. CC BY 4.0. Spanish translation and new illustrations for this edition.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_credits_en.mp3"
+},
+{
+"id": "out_sun_credits_es",
+"lang": "es",
+"say": "«¡Hola, sol!», de Rajiv Eipe. Publicado originalmente por Pratham Books en StoryWeaver. © Pratham Books, 2022. CC BY 4.0. Traducción al español e ilustraciones nuevas para esta edición.",
+"show": "«¡Hola, sol!», de Rajiv Eipe. Publicado originalmente por Pratham Books en StoryWeaver. © Pratham Books, 2022. CC BY 4.0. Traducción al español e ilustraciones nuevas para esta edición.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_credits_es.mp3"
+},
+{
+"id": "out_sun_p0_en",
+"lang": "en",
+"say": "Plip, plop. Plip, plop. It is raining.",
+"show": "Plip, plop. Plip, plop. It is raining.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_p0_en.mp3"
+},
+{
+"id": "out_sun_p0_es",
+"lang": "es",
+"say": "Plip, plop. Plip, plop. Está lloviendo.",
+"show": "Plip, plop. Plip, plop. Está lloviendo.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_p0_es.mp3"
+},
+{
+"id": "out_sun_p1_en",
+"lang": "en",
+"say": "Hello, sun!",
+"show": "Hello, sun!",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_p1_en.mp3"
+},
+{
+"id": "out_sun_p1_es",
+"lang": "es",
+"say": "¡Hola, sol!",
+"show": "¡Hola, sol!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_p1_es.mp3"
+},
+{
+"id": "out_sun_p2_en",
+"lang": "en",
+"say": "Hello, puddle. Sorry, frog...",
+"show": "Hello, puddle. Sorry, frog...",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_p2_en.mp3"
+},
+{
+"id": "out_sun_p2_es",
+"lang": "es",
+"say": "Hola, charco. Perdón, rana…",
+"show": "Hola, charco. Perdón, rana…",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_p2_es.mp3"
+},
+{
+"id": "out_sun_p3_en",
+"lang": "en",
+"say": "Hi, slug! Hello, snail.",
+"show": "Hi, slug! Hello, snail.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_p3_en.mp3"
+},
+{
+"id": "out_sun_p3_es",
+"lang": "es",
+"say": "¡Hola, babosa! ¡Hola, caracol!",
+"show": "¡Hola, babosa! ¡Hola, caracol!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_p3_es.mp3"
+},
+{
+"id": "out_sun_p4_en",
+"lang": "en",
+"say": "Good afternoon, Mr Millipede.",
+"show": "Good afternoon, Mr Millipede.",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_p4_en.mp3"
+},
+{
+"id": "out_sun_p4_es",
+"lang": "es",
+"say": "Buenas tardes, señor Milpiés.",
+"show": "Buenas tardes, señor Milpiés.",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_p4_es.mp3"
+},
+{
+"id": "out_sun_p5_en",
+"lang": "en",
+"say": "How do you do, Barbet Bird?",
+"show": "How do you do, Barbet Bird?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_p5_en.mp3"
+},
+{
+"id": "out_sun_p5_es",
+"lang": "es",
+"say": "¿Cómo está usted, Pájaro Barbudo?",
+"show": "¿Cómo está usted, Pájaro Barbudo?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_p5_es.mp3"
+},
+{
+"id": "out_sun_q0_en",
+"lang": "en",
+"say": "Who jumps out of the puddle?",
+"show": "Who jumps out of the puddle?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q0_en.mp3"
+},
+{
+"id": "out_sun_q0_es",
+"lang": "es",
+"say": "¿Quién salta fuera del charco?",
+"show": "¿Quién salta fuera del charco?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q0_es.mp3"
+},
+{
+"id": "out_sun_q0c0_en",
+"lang": "en",
+"say": "The frog",
+"show": "The frog",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q0c0_en.mp3"
+},
+{
+"id": "out_sun_q0c0_es",
+"lang": "es",
+"say": "La rana",
+"show": "La rana",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q0c0_es.mp3"
+},
+{
+"id": "out_sun_q0c1_en",
+"lang": "en",
+"say": "The snail",
+"show": "The snail",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q0c1_en.mp3"
+},
+{
+"id": "out_sun_q0c1_es",
+"lang": "es",
+"say": "El caracol",
+"show": "El caracol",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q0c1_es.mp3"
+},
+{
+"id": "out_sun_q0c2_en",
+"lang": "en",
+"say": "The bird",
+"show": "The bird",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q0c2_en.mp3"
+},
+{
+"id": "out_sun_q0c2_es",
+"lang": "es",
+"say": "El pájaro",
+"show": "El pájaro",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q0c2_es.mp3"
+},
+{
+"id": "out_sun_q1_en",
+"lang": "en",
+"say": "What does the boy say to everyone?",
+"show": "What does the boy say to everyone?",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q1_en.mp3"
+},
+{
+"id": "out_sun_q1_es",
+"lang": "es",
+"say": "¿Qué les dice el niño a todos?",
+"show": "¿Qué les dice el niño a todos?",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q1_es.mp3"
+},
+{
+"id": "out_sun_q1c0_en",
+"lang": "en",
+"say": "Hello!",
+"show": "Hello!",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q1c0_en.mp3"
+},
+{
+"id": "out_sun_q1c0_es",
+"lang": "es",
+"say": "¡Hola!",
+"show": "¡Hola!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q1c0_es.mp3"
+},
+{
+"id": "out_sun_q1c1_en",
+"lang": "en",
+"say": "Good night!",
+"show": "Good night!",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q1c1_en.mp3"
+},
+{
+"id": "out_sun_q1c1_es",
+"lang": "es",
+"say": "¡Buenas noches!",
+"show": "¡Buenas noches!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q1c1_es.mp3"
+},
+{
+"id": "out_sun_q1c2_en",
+"lang": "en",
+"say": "Thank you!",
+"show": "Thank you!",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_q1c2_en.mp3"
+},
+{
+"id": "out_sun_q1c2_es",
+"lang": "es",
+"say": "¡Gracias!",
+"show": "¡Gracias!",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_q1c2_es.mp3"
+},
+{
+"id": "out_sun_w0_en",
+"lang": "en",
+"say": "sun",
+"show": "sun",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_w0_en.mp3"
+},
+{
+"id": "out_sun_w0_es",
+"lang": "es",
+"say": "sol",
+"show": "sol",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_w0_es.mp3"
+},
+{
+"id": "out_sun_w1_en",
+"lang": "en",
+"say": "rain",
+"show": "rain",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_w1_en.mp3"
+},
+{
+"id": "out_sun_w1_es",
+"lang": "es",
+"say": "lluvia",
+"show": "lluvia",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_w1_es.mp3"
+},
+{
+"id": "out_sun_w2_en",
+"lang": "en",
+"say": "frog",
+"show": "frog",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_w2_en.mp3"
+},
+{
+"id": "out_sun_w2_es",
+"lang": "es",
+"say": "rana",
+"show": "rana",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_w2_es.mp3"
+},
+{
+"id": "out_sun_w3_en",
+"lang": "en",
+"say": "snail",
+"show": "snail",
+"voice": "avocado_v2:MAI_01",
+"speed": 86,
+"file": "clips/out_sun_w3_en.mp3"
+},
+{
+"id": "out_sun_w3_es",
+"lang": "es",
+"say": "caracol",
+"show": "caracol",
+"voice": "avocado_v2:MAI_01",
+"speed": 82,
+"file": "clips/out_sun_w3_es.mp3"
+},
+{
+"id": "inst_flute_c",
+"lang": "music",
+"say": "flute note C — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · C",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_c.mp3"
+},
+{
+"id": "inst_flute_d",
+"lang": "music",
+"say": "flute note D — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · D",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_d.mp3"
+},
+{
+"id": "inst_flute_e",
+"lang": "music",
+"say": "flute note E — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · E",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_e.mp3"
+},
+{
+"id": "inst_flute_f",
+"lang": "music",
+"say": "flute note F — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · F",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_f.mp3"
+},
+{
+"id": "inst_flute_g",
+"lang": "music",
+"say": "flute note G — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · G",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_g.mp3"
+},
+{
+"id": "inst_flute_a",
+"lang": "music",
+"say": "flute note A — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · A",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_a.mp3"
+},
+{
+"id": "inst_flute_b",
+"lang": "music",
+"say": "flute note B — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · B",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_b.mp3"
+},
+{
+"id": "inst_flute_c5",
+"lang": "music",
+"say": "flute note C5 — real recorded sample (VSCO-2-CE, CC0)",
+"show": "flute · C5",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_flute_c5.mp3"
+},
+{
+"id": "inst_drum_tambourine",
+"lang": "music",
+"say": "tambourine pad — real recorded sample (VSCO-2-CE, CC0)",
+"show": "drums · tambourine",
+"voice": "vsco2-sample",
+"speed": 100,
+"file": "clips/inst_drum_tambourine.mp3"
+},
+{
+"id": "host_fiesta_lobby",
+"lang": "music",
+"say": "Hosted Fiesta — Lobby — CANDIDATE hosted music rendered from real recorded samples (VSCO-2-CE CC0 + Iowa MIS guitar), pending JC's ear",
+"show": "Hosted Fiesta — Lobby — CANDIDATE",
+"voice": "vsco2-sample+candidate",
+"speed": 100,
+"file": "clips/host_fiesta_lobby.mp3"
+},
+{
+"id": "host_fiesta_game",
+"lang": "music",
+"say": "Hosted Fiesta — In-Game — CANDIDATE hosted music rendered from real recorded samples (VSCO-2-CE CC0 + Iowa MIS guitar), pending JC's ear",
+"show": "Hosted Fiesta — In-Game — CANDIDATE",
+"voice": "vsco2-sample+candidate",
+"speed": 100,
+"file": "clips/host_fiesta_game.mp3"
+},
+{
+"id": "host_fiesta_win",
+"lang": "music",
+"say": "Hosted Fiesta — Celebration — CANDIDATE hosted music rendered from real recorded samples (VSCO-2-CE CC0 + Iowa MIS guitar), pending JC's ear",
+"show": "Hosted Fiesta — Celebration — CANDIDATE",
+"voice": "vsco2-sample+candidate",
+"speed": 100,
+"file": "clips/host_fiesta_win.mp3"
+},
+{
+"id": "host_noche_lobby",
+"lang": "music",
+"say": "Hosted Noche — Lobby — CANDIDATE hosted music rendered from real recorded samples (VSCO-2-CE CC0 + Iowa MIS guitar), pending JC's ear",
+"show": "Hosted Noche — Lobby — CANDIDATE",
+"voice": "vsco2-sample+candidate",
+"speed": 100,
+"file": "clips/host_noche_lobby.mp3"
+},
+{
+"id": "host_noche_game",
+"lang": "music",
+"say": "Hosted Noche — In-Game — CANDIDATE hosted music rendered from real recorded samples (VSCO-2-CE CC0 + Iowa MIS guitar), pending JC's ear",
+"show": "Hosted Noche — In-Game — CANDIDATE",
+"voice": "vsco2-sample+candidate",
+"speed": 100,
+"file": "clips/host_noche_game.mp3"
+},
+{
+"id": "host_noche_win",
+"lang": "music",
+"say": "Hosted Noche — Celebration — CANDIDATE hosted music rendered from real recorded samples (VSCO-2-CE CC0 + Iowa MIS guitar), pending JC's ear",
+"show": "Hosted Noche — Celebration — CANDIDATE",
+"voice": "vsco2-sample+candidate",
+"speed": 100,
+"file": "clips/host_noche_win.mp3"
 }
 ]

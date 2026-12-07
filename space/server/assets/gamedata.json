@@ -24535,7 +24535,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "lionmouse",
@@ -24751,7 +24754,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "wolfboy",
@@ -24966,7 +24972,10 @@
     "level": 2,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "antgrass",
@@ -25181,7 +25190,10 @@
     "level": 2,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "dinosaur-big-tree",
@@ -25387,7 +25399,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "little-star",
@@ -25617,7 +25632,11 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories",
+    "spanish"
+   ]
   },
   {
    "id": "i-like-to-read",
@@ -25870,7 +25889,11 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories",
+    "spanish"
+   ]
   },
   {
    "id": "who-is-it",
@@ -26123,7 +26146,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "my-body",
@@ -26376,7 +26402,10 @@
     "level": 1,
     "kind": "nonfiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "science"
+   ]
   },
   {
    "id": "busy-ants",
@@ -26653,7 +26682,10 @@
     "level": 1,
     "kind": "nonfiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "science"
+   ]
   },
   {
    "id": "the-race",
@@ -26875,7 +26907,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "two-hungry-boys",
@@ -27097,7 +27132,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "math"
+   ]
   },
   {
    "id": "incredible-insects",
@@ -27367,7 +27405,11 @@
     "level": 1,
     "kind": "nonfiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "math",
+    "science"
+   ]
   },
   {
    "id": "silkworm",
@@ -27613,7 +27655,10 @@
     "level": 1,
     "kind": "nonfiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "science"
+   ]
   },
   {
    "id": "palm-tree",
@@ -27859,7 +27904,10 @@
     "level": 1,
     "kind": "nonfiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "science"
+   ]
   },
   {
    "id": "tiger-is-here",
@@ -28097,7 +28145,10 @@
     "level": 1,
     "kind": "nonfiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "science"
+   ]
   },
   {
    "id": "rainbow-colours",
@@ -28414,7 +28465,10 @@
     "level": 1,
     "kind": "nonfiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "science"
+   ]
   },
   {
    "id": "come-stay-with-me",
@@ -28756,7 +28810,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "cats-fault",
@@ -29009,7 +29066,10 @@
     "level": 2,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "flying-high",
@@ -29261,7 +29321,10 @@
     "level": 2,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "new-pussy-cat",
@@ -29507,7 +29570,10 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "stories"
+   ]
   },
   {
    "id": "have-you-seen-sundari",
@@ -29785,99 +29851,563 @@
     "level": 1,
     "kind": "fiction",
     "lang": "bilingual"
-   }
-  }
- ],
- "outside_doors": [
-  {
-   "id": "epic",
-   "icon": "🚪",
-   "color": "#1565C0",
-   "name": {
-    "en": "Epic",
-    "es": "Epic"
    },
-   "note": {
-    "en": "A giant library of kids' books, videos and audiobooks.",
-    "es": "Una biblioteca gigante de libros, videos y audiolibros para niños."
-   },
-   "url": "https://www.getepic.com",
-   "formats": [
-    "book",
-    "video",
-    "audio"
-   ],
-   "meta": {
-    "ages": [
-     "4-6",
-     "6-8"
-    ],
-    "levels": [
-     1,
-     2
-    ],
-    "kind": "both",
-    "lang": "bilingual"
-   }
+   "subjects": [
+    "stories"
+   ]
   },
   {
-   "id": "storyline",
-   "icon": "🎬",
-   "color": "#B34700",
+   "id": "how-many",
+   "flower": "🐞",
    "name": {
-    "en": "Storyline Online",
-    "es": "Storyline Online"
+    "en": "How Many?",
+    "es": "¿Cuántos hay?"
    },
-   "note": {
-    "en": "Actors read picture books aloud in videos.",
-    "es": "Actores leen libros ilustrados en voz alta en videos."
-   },
-   "url": "https://www.storylineonline.net",
-   "formats": [
-    "video"
+   "cover": "out-how-many-cover",
+   "panels": [
+    {
+     "icon": "🐞",
+     "art": "out-how-many-p0",
+     "en": "How many legs do two ladybirds have?",
+     "es": "¿Cuántas patas tienen dos mariquitas?",
+     "clipEn": "out_howmany_p0_en",
+     "clipEs": "out_howmany_p0_es"
+    },
+    {
+     "icon": "🐦",
+     "art": "out-how-many-p1",
+     "en": "How many wings do four birds have?",
+     "es": "¿Cuántas alas tienen cuatro pájaros?",
+     "clipEn": "out_howmany_p1_en",
+     "clipEs": "out_howmany_p1_es"
+    },
+    {
+     "icon": "🐘",
+     "art": "out-how-many-p2",
+     "en": "How many trunks do five elephants have?",
+     "es": "¿Cuántas trompas tienen cinco elefantes?",
+     "clipEn": "out_howmany_p2_en",
+     "clipEs": "out_howmany_p2_es"
+    },
+    {
+     "icon": "🐶",
+     "art": "out-how-many-p3",
+     "en": "How many ears do seven dogs have?",
+     "es": "¿Cuántas orejas tienen siete perros?",
+     "clipEn": "out_howmany_p3_en",
+     "clipEs": "out_howmany_p3_es"
+    },
+    {
+     "icon": "🐱",
+     "art": "out-how-many-p4",
+     "en": "How many eyes do six cats have?",
+     "es": "¿Cuántos ojos tienen seis gatos?",
+     "clipEn": "out_howmany_p4_en",
+     "clipEs": "out_howmany_p4_es"
+    },
+    {
+     "icon": "🪱",
+     "art": "out-how-many-p5",
+     "en": "How many legs does one worm have?",
+     "es": "¿Cuántas patas tiene un gusano?",
+     "clipEn": "out_howmany_p5_en",
+     "clipEs": "out_howmany_p5_es"
+    },
+    {
+     "icon": "📖",
+     "art": "out-how-many-cover",
+     "en": "\"How Many?\" by Clare Verbeek, Thembani Dladla and Zanele Buthelezi, illustrated by Sandra McDougall. Originally published by the African Storybook Initiative on StoryWeaver. © African Storybook Initiative, 2007. CC BY 4.0. Spanish translation and new illustrations for this edition.",
+     "es": "«¿Cuántos hay?», de Clare Verbeek, Thembani Dladla y Zanele Buthelezi, ilustrado por Sandra McDougall. Publicado originalmente por African Storybook Initiative en StoryWeaver. © African Storybook Initiative, 2007. CC BY 4.0. Traducción al español e ilustraciones nuevas para esta edición.",
+     "clipEn": "out_howmany_credits_en",
+     "clipEs": "out_howmany_credits_es",
+     "credits": true
+    }
+   ],
+   "words": [
+    {
+     "en": "legs",
+     "es": "patas",
+     "clipEn": "out_howmany_w0_en",
+     "clipEs": "out_howmany_w0_es"
+    },
+    {
+     "en": "wings",
+     "es": "alas",
+     "clipEn": "out_howmany_w1_en",
+     "clipEs": "out_howmany_w1_es"
+    },
+    {
+     "en": "ears",
+     "es": "orejas",
+     "clipEn": "out_howmany_w2_en",
+     "clipEs": "out_howmany_w2_es"
+    },
+    {
+     "en": "eyes",
+     "es": "ojos",
+     "clipEn": "out_howmany_w3_en",
+     "clipEs": "out_howmany_w3_es"
+    }
+   ],
+   "questions": [
+    {
+     "en": "How many legs does one worm have?",
+     "es": "¿Cuántas patas tiene un gusano?",
+     "clipEn": "out_howmany_q0_en",
+     "clipEs": "out_howmany_q0_es",
+     "choices": [
+      {
+       "icon": "0️⃣",
+       "en": "None — zero!",
+       "es": "¡Ninguna — cero!",
+       "clipEn": "out_howmany_q0c0_en",
+       "clipEs": "out_howmany_q0c0_es"
+      },
+      {
+       "icon": "2️⃣",
+       "en": "Two",
+       "es": "Dos",
+       "clipEn": "out_howmany_q0c1_en",
+       "clipEs": "out_howmany_q0c1_es"
+      },
+      {
+       "icon": "6️⃣",
+       "en": "Six",
+       "es": "Seis",
+       "clipEn": "out_howmany_q0c2_en",
+       "clipEs": "out_howmany_q0c2_es"
+      }
+     ],
+     "answer": 0,
+     "hint1": {
+      "en": "Look at the worm in the picture. Can you see any legs?",
+      "es": "Mira el gusano en el dibujo. ¿Le ves alguna pata?"
+     },
+     "hint2": {
+      "en": "Zero! A worm has no legs at all.",
+      "es": "¡Cero! Un gusano no tiene patas."
+     }
+    },
+    {
+     "en": "How many wings do four birds have?",
+     "es": "¿Cuántas alas tienen cuatro pájaros?",
+     "clipEn": "out_howmany_q1_en",
+     "clipEs": "out_howmany_q1_es",
+     "choices": [
+      {
+       "icon": "4️⃣",
+       "en": "Four",
+       "es": "Cuatro",
+       "clipEn": "out_howmany_q1c0_en",
+       "clipEs": "out_howmany_q1c0_es"
+      },
+      {
+       "icon": "8️⃣",
+       "en": "Eight",
+       "es": "Ocho",
+       "clipEn": "out_howmany_q1c1_en",
+       "clipEs": "out_howmany_q1c1_es"
+      },
+      {
+       "icon": "6️⃣",
+       "en": "Six",
+       "es": "Seis",
+       "clipEn": "out_howmany_q1c2_en",
+       "clipEs": "out_howmany_q1c2_es"
+      }
+     ],
+     "answer": 1,
+     "hint1": {
+      "en": "Each bird has two wings. Count by twos!",
+      "es": "Cada pájaro tiene dos alas. ¡Cuenta de dos en dos!"
+     },
+     "hint2": {
+      "en": "Eight! Four birds have eight wings.",
+      "es": "¡Ocho! Cuatro pájaros tienen ocho alas."
+     }
+    }
    ],
    "meta": {
     "ages": [
      "4-6",
      "6-8"
     ],
-    "levels": [
-     1,
-     2
+    "level": 1,
+    "kind": "nonfiction",
+    "lang": "bilingual"
+   },
+   "subjects": [
+    "math",
+    "science"
+   ]
+  },
+  {
+   "id": "one-three-five",
+   "flower": "🪲",
+   "name": {
+    "en": "One, Three, Five, HELP!",
+    "es": "¡Uno, tres, cinco, ayuda!"
+   },
+   "cover": "out-one-three-five-cover",
+   "panels": [
+    {
+     "icon": "🥥",
+     "art": "out-one-three-five-p0",
+     "en": "The coconut beetle loves to count. He is counting petals now. One, two, three, four — THUMP!",
+     "es": "Al escarabajo del coco le encanta contar. Está contando pétalos. Uno, dos, tres, cuatro… ¡PUM!",
+     "clipEn": "out_135_p0_en",
+     "clipEs": "out_135_p0_es"
+    },
+    {
+     "icon": "🐞",
+     "art": "out-one-three-five-p1",
+     "en": "\"Ladybug!\" he shouts. \"Can you flip me over, please?\" The ladybug pushes and huffs and puffs. But she can't flip the coconut beetle over.",
+     "es": "—¡Mariquita! —grita—. ¿Puedes voltearme, por favor? La mariquita empuja y sopla y resopla. Pero no puede voltear al escarabajo del coco.",
+     "clipEn": "out_135_p1_en",
+     "clipEs": "out_135_p1_es"
+    },
+    {
+     "icon": "🦗",
+     "art": "out-one-three-five-p2",
+     "en": "\"Cicadas!\" she calls out. Three cicadas come to help. The coconut beetle counts his friends. \"One, two, three, four. Four is an even number!\" Four insects push and huff and puff. But they can't flip him over.",
+     "es": "—¡Cigarras! —llama ella. Tres cigarras vienen a ayudar. El escarabajo cuenta a sus amigos: «Uno, dos, tres, cuatro. ¡El cuatro es un número par!». Cuatro insectos empujan y soplan y resoplan. Pero no pueden voltearlo.",
+     "clipEn": "out_135_p2_en",
+     "clipEs": "out_135_p2_es"
+    },
+    {
+     "icon": "🦋",
+     "art": "out-one-three-five-p3",
+     "en": "\"Lily moths!\" calls the ladybug. Five lily moths come to help. \"Nine of you to help me. Nine is an odd number!\" Nine insects push and huff and puff. But they can't flip him over.",
+     "es": "—¡Polillas de lirio! —llama la mariquita. Cinco polillas vienen a ayudar. «Nueve para ayudarme. ¡El nueve es un número impar!». Nueve insectos empujan y soplan y resoplan. Pero no pueden voltearlo.",
+     "clipEn": "out_135_p3_en",
+     "clipEs": "out_135_p3_es"
+    },
+    {
+     "icon": "🕷️",
+     "art": "out-one-three-five-p4",
+     "en": "Seven jumping spiders come to help. TUP TUP TUP. \"Now there are sixteen. Sixteen is an even number!\" Sixteen friends push and huff and PUFF. But they can't flip him over.",
+     "es": "Siete arañas saltarinas vienen a ayudar. TUP, TUP, TUP. «Ahora son dieciséis. ¡El dieciséis es un número par!». Dieciséis amigos empujan y soplan y RESOPLAN. Pero no pueden voltearlo.",
+     "clipEn": "out_135_p4_en",
+     "clipEs": "out_135_p4_es"
+    },
+    {
+     "icon": "🎉",
+     "art": "out-one-three-five-p5",
+     "en": "\"Call the lacewings!\" shouts the ladybug. Nine lacewings come to help. \"That makes twenty-five — an ODD number!\" Twenty-five friends PUSH and HUFF and PUFF and… FLIP! At last, they flip over the coconut beetle!",
+     "es": "—¡Llamen a las crisopas! —grita la mariquita. Nueve crisopas vienen a ayudar. «¡Ahora son veinticinco: un número IMPAR!». Veinticinco amigos EMPUJAN y SOPLAN y RESOPLAN y… ¡SE VOLTEÓ! ¡Por fin voltearon al escarabajo del coco!",
+     "clipEn": "out_135_p5_en",
+     "clipEs": "out_135_p5_es"
+    },
+    {
+     "icon": "📖",
+     "art": "out-one-three-five-cover",
+     "en": "\"One, Three, Five, HELP!\" by Kuzhali Manickavel, illustrated by Sonal Gupta Vaswani. Originally published by Pratham Books on StoryWeaver. © Pratham Books, 2018. CC BY 4.0. Abridged, with a Spanish translation and new illustrations for this edition.",
+     "es": "«¡Uno, tres, cinco, ayuda!», de Kuzhali Manickavel, ilustrado por Sonal Gupta Vaswani. Publicado originalmente por Pratham Books en StoryWeaver. © Pratham Books, 2018. CC BY 4.0. Versión abreviada, con traducción al español e ilustraciones nuevas para esta edición.",
+     "clipEn": "out_135_credits_en",
+     "clipEs": "out_135_credits_es",
+     "credits": true
+    }
+   ],
+   "words": [
+    {
+     "en": "count",
+     "es": "contar",
+     "clipEn": "out_135_w0_en",
+     "clipEs": "out_135_w0_es"
+    },
+    {
+     "en": "even",
+     "es": "par",
+     "clipEn": "out_135_w1_en",
+     "clipEs": "out_135_w1_es"
+    },
+    {
+     "en": "odd",
+     "es": "impar",
+     "clipEn": "out_135_w2_en",
+     "clipEs": "out_135_w2_es"
+    },
+    {
+     "en": "flip",
+     "es": "voltear",
+     "clipEn": "out_135_w3_en",
+     "clipEs": "out_135_w3_es"
+    }
+   ],
+   "questions": [
+    {
+     "en": "Is four an even number or an odd number?",
+     "es": "¿El cuatro es un número par o impar?",
+     "clipEn": "out_135_q0_en",
+     "clipEs": "out_135_q0_es",
+     "choices": [
+      {
+       "icon": "🎉",
+       "en": "Even",
+       "es": "Par",
+       "clipEn": "out_135_q0c0_en",
+       "clipEs": "out_135_q0c0_es"
+      },
+      {
+       "icon": "🤔",
+       "en": "Odd",
+       "es": "Impar",
+       "clipEn": "out_135_q0c1_en",
+       "clipEs": "out_135_q0c1_es"
+      },
+      {
+       "icon": "🚫",
+       "en": "Neither",
+       "es": "Ninguno",
+       "clipEn": "out_135_q0c2_en",
+       "clipEs": "out_135_q0c2_es"
+      }
+     ],
+     "answer": 0,
+     "hint1": {
+      "en": "The beetle said it when the cicadas came.",
+      "es": "El escarabajo lo dijo cuando llegaron las cigarras."
+     },
+     "hint2": {
+      "en": "Even! Four is an even number.",
+      "es": "¡Par! El cuatro es un número par."
+     }
+    },
+    {
+     "en": "How many friends pushed at the very end?",
+     "es": "¿Cuántos amigos empujaron al final?",
+     "clipEn": "out_135_q1_en",
+     "clipEs": "out_135_q1_es",
+     "choices": [
+      {
+       "icon": "9️⃣",
+       "en": "Nine",
+       "es": "Nueve",
+       "clipEn": "out_135_q1c0_en",
+       "clipEs": "out_135_q1c0_es"
+      },
+      {
+       "icon": "1️⃣6️⃣",
+       "en": "Sixteen",
+       "es": "Dieciséis",
+       "clipEn": "out_135_q1c1_en",
+       "clipEs": "out_135_q1c1_es"
+      },
+      {
+       "icon": "2️⃣5️⃣",
+       "en": "Twenty-five",
+       "es": "Veinticinco",
+       "clipEn": "out_135_q1c2_en",
+       "clipEs": "out_135_q1c2_es"
+      }
+     ],
+     "answer": 2,
+     "hint1": {
+      "en": "Count the last team: 16 + 9 lacewings.",
+      "es": "Cuenta el último equipo: 16 + 9 crisopas."
+     },
+     "hint2": {
+      "en": "Twenty-five friends flipped the beetle!",
+      "es": "¡Veinticinco amigos voltearon al escarabajo!"
+     }
+    }
+   ],
+   "meta": {
+    "ages": [
+     "6-8"
     ],
+    "level": 2,
     "kind": "fiction",
-    "lang": "en"
-   }
+    "lang": "bilingual"
+   },
+   "subjects": [
+    "math"
+   ]
   },
   {
-   "id": "unite",
-   "icon": "🌍",
-   "color": "#0E7C7B",
+   "id": "hello-sun",
+   "flower": "☀️",
    "name": {
-    "en": "Unite for Literacy",
-    "es": "Unite for Literacy"
+    "en": "Hello, Sun!",
+    "es": "¡Hola, sol!"
    },
-   "note": {
-    "en": "Picture books you can read and hear in many languages.",
-    "es": "Libros ilustrados para leer y escuchar en muchos idiomas."
-   },
-   "url": "https://www.uniteforliteracy.com",
-   "formats": [
-    "book",
-    "audio"
+   "cover": "out-hello-sun-cover",
+   "panels": [
+    {
+     "icon": "🌧️",
+     "art": "out-hello-sun-p0",
+     "en": "Plip, plop. Plip, plop. It is raining.",
+     "es": "Plip, plop. Plip, plop. Está lloviendo.",
+     "clipEn": "out_sun_p0_en",
+     "clipEs": "out_sun_p0_es"
+    },
+    {
+     "icon": "☀️",
+     "art": "out-hello-sun-p1",
+     "en": "Hello, sun!",
+     "es": "¡Hola, sol!",
+     "clipEn": "out_sun_p1_en",
+     "clipEs": "out_sun_p1_es"
+    },
+    {
+     "icon": "🐸",
+     "art": "out-hello-sun-p2",
+     "en": "Hello, puddle. Sorry, frog...",
+     "es": "Hola, charco. Perdón, rana…",
+     "clipEn": "out_sun_p2_en",
+     "clipEs": "out_sun_p2_es"
+    },
+    {
+     "icon": "🐌",
+     "art": "out-hello-sun-p3",
+     "en": "Hi, slug! Hello, snail.",
+     "es": "¡Hola, babosa! ¡Hola, caracol!",
+     "clipEn": "out_sun_p3_en",
+     "clipEs": "out_sun_p3_es"
+    },
+    {
+     "icon": "🐛",
+     "art": "out-hello-sun-p4",
+     "en": "Good afternoon, Mr Millipede.",
+     "es": "Buenas tardes, señor Milpiés.",
+     "clipEn": "out_sun_p4_en",
+     "clipEs": "out_sun_p4_es"
+    },
+    {
+     "icon": "🐦",
+     "art": "out-hello-sun-p5",
+     "en": "How do you do, Barbet Bird?",
+     "es": "¿Cómo está usted, Pájaro Barbudo?",
+     "clipEn": "out_sun_p5_en",
+     "clipEs": "out_sun_p5_es"
+    },
+    {
+     "icon": "📖",
+     "art": "out-hello-sun-cover",
+     "en": "\"Hello, Sun!\" by Rajiv Eipe. Originally published by Pratham Books on StoryWeaver. © Pratham Books, 2022. CC BY 4.0. Spanish translation and new illustrations for this edition.",
+     "es": "«¡Hola, sol!», de Rajiv Eipe. Publicado originalmente por Pratham Books en StoryWeaver. © Pratham Books, 2022. CC BY 4.0. Traducción al español e ilustraciones nuevas para esta edición.",
+     "clipEn": "out_sun_credits_en",
+     "clipEs": "out_sun_credits_es",
+     "credits": true
+    }
+   ],
+   "words": [
+    {
+     "en": "sun",
+     "es": "sol",
+     "clipEn": "out_sun_w0_en",
+     "clipEs": "out_sun_w0_es"
+    },
+    {
+     "en": "rain",
+     "es": "lluvia",
+     "clipEn": "out_sun_w1_en",
+     "clipEs": "out_sun_w1_es"
+    },
+    {
+     "en": "frog",
+     "es": "rana",
+     "clipEn": "out_sun_w2_en",
+     "clipEs": "out_sun_w2_es"
+    },
+    {
+     "en": "snail",
+     "es": "caracol",
+     "clipEn": "out_sun_w3_en",
+     "clipEs": "out_sun_w3_es"
+    }
+   ],
+   "questions": [
+    {
+     "en": "Who jumps out of the puddle?",
+     "es": "¿Quién salta fuera del charco?",
+     "clipEn": "out_sun_q0_en",
+     "clipEs": "out_sun_q0_es",
+     "choices": [
+      {
+       "icon": "🐸",
+       "en": "The frog",
+       "es": "La rana",
+       "clipEn": "out_sun_q0c0_en",
+       "clipEs": "out_sun_q0c0_es"
+      },
+      {
+       "icon": "🐌",
+       "en": "The snail",
+       "es": "El caracol",
+       "clipEn": "out_sun_q0c1_en",
+       "clipEs": "out_sun_q0c1_es"
+      },
+      {
+       "icon": "🐦",
+       "en": "The bird",
+       "es": "El pájaro",
+       "clipEn": "out_sun_q0c2_en",
+       "clipEs": "out_sun_q0c2_es"
+      }
+     ],
+     "answer": 0,
+     "hint1": {
+      "en": "Splash! Somebody was hiding in the puddle.",
+      "es": "¡Splash! Alguien se escondía en el charco."
+     },
+     "hint2": {
+      "en": "The frog jumps out of the puddle!",
+      "es": "¡La rana salta fuera del charco!"
+     }
+    },
+    {
+     "en": "What does the boy say to everyone?",
+     "es": "¿Qué les dice el niño a todos?",
+     "clipEn": "out_sun_q1_en",
+     "clipEs": "out_sun_q1_es",
+     "choices": [
+      {
+       "icon": "👋",
+       "en": "Hello!",
+       "es": "¡Hola!",
+       "clipEn": "out_sun_q1c0_en",
+       "clipEs": "out_sun_q1c0_es"
+      },
+      {
+       "icon": "🌙",
+       "en": "Good night!",
+       "es": "¡Buenas noches!",
+       "clipEn": "out_sun_q1c1_en",
+       "clipEs": "out_sun_q1c1_es"
+      },
+      {
+       "icon": "🙏",
+       "en": "Thank you!",
+       "es": "¡Gracias!",
+       "clipEn": "out_sun_q1c2_en",
+       "clipEs": "out_sun_q1c2_es"
+      }
+     ],
+     "answer": 0,
+     "hint1": {
+      "en": "He says it to the sun, the frog and the snail.",
+      "es": "Se lo dice al sol, a la rana y al caracol."
+     },
+     "hint2": {
+      "en": "Hello! He says hello to everyone.",
+      "es": "¡Hola! Les dice hola a todos."
+     }
+    }
    ],
    "meta": {
     "ages": [
      "4-6",
      "6-8"
     ],
-    "levels": [
-     1,
-     2
-    ],
-    "kind": "both",
+    "level": 1,
+    "kind": "fiction",
     "lang": "bilingual"
-   }
+   },
+   "subjects": [
+    "spanish",
+    "science"
+   ]
   }
  ],
  "music_songs": [
