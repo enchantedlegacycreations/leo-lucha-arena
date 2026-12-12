@@ -6909,10 +6909,56 @@ async function uniqueClassCodeV16(ctx) {
   }
   return makeClassCode() + makeClassCode().slice(0, 2);
 }
+/* ---- Arena v22.4 roster fix ----
+   Dashboard adds by the legacy teacher used to skip the student->class
+   map, so the new kid never appeared in the class-code roster. Adds now
+   map for every teacher; the backfill below rescues kids the old code
+   already left unmapped, under a strict guard. */
+async function v24ClassCodeForNewStudent(ctx, caller) {
+  if (!caller)
+    return "";
+  if (caller.id === "t-legacy") {
+    const store = await getStore(ctx);
+    const legacy = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
+    if (legacy)
+      return legacy;
+  }
+  const mine = await classesOfTeacherV16(ctx, caller.id);
+  return mine.length > 0 ? mine[0].code : "";
+}
+async function v24GuardedLegacyBackfill(ctx, rows, map) {
+  /* Only when the data proves there is exactly one class an unmapped
+     student can belong to: teachers_v16 is exactly [t-legacy],
+     classes_v16 has exactly one class owned by t-legacy, and the meta
+     class_code (when present) matches it. Any other shape is a no-op --
+     an unmapped student is not proof of a legacy add. Demo students are
+     never backfilled; the map is written only when it changed. */
+  const teachers = await readTeachersV16(ctx);
+  if (!teachers || teachers.length !== 1 || teachers[0].id !== "t-legacy")
+    return;
+  const classes = await readClassesV16(ctx);
+  if (classes.length !== 1 || classes[0].teacherId !== "t-legacy" || !classes[0].code)
+    return;
+  const store = await getStore(ctx);
+  const legacy = (await store.metaGet("class_code") ?? "").trim().toUpperCase();
+  if (legacy && legacy !== classes[0].code)
+    return;
+  const demoIds = new Set(DEMO_ROSTER.map((s) => s.id));
+  let changed = false;
+  for (const r of rows) {
+    if (!map[r.id] && !demoIds.has(r.id)) {
+      map[r.id] = classes[0].code;
+      changed = true;
+    }
+  }
+  if (changed)
+    await writeStudentClassV16(ctx, map);
+}
 async function studentsForClassV16(ctx, code) {
   const store = await getStore(ctx);
   const rows = await store.studentsByName();
   const map = await readStudentClassV16(ctx);
+  await v24GuardedLegacyBackfill(ctx, rows, map);
   return rows.filter((r) => map[r.id] === code);
 }
 async function classesOfTeacherV16(ctx, teacherId) {
@@ -7168,11 +7214,28 @@ var studentOut = object({
   radioLeoStudent: boolean2(),
   state: unknown()
 });
+function v226AvatarOut(st) {
+  const str = (v) => typeof v === "string" ? v : "";
+  const te = st.tesoros && typeof st.tesoros === "object" ? st.tesoros : {};
+  return {
+    mask: str(st.equipped?.mask), suit: str(st.equipped?.suit),
+    cape: str(st.equipped?.cape), gear: str(st.equipped?.gear),
+    trim: str(st.equipped?.trim),
+    character: str(st.character),
+    person: {
+      skin: str(st.person?.skin) || "medium",
+      hair: str(st.person?.hair) || "brown",
+      face: str(st.person?.face) || "natural"
+    },
+    v226Look: str(st.v226Look),
+    tesoros: { frame: str(te.frame), stage: str(te.stage), badge: str(te.badge), companion: str(te.companion) }
+  };
+}
 var familyPeekSummary = object({
   name: string2(),
   badgeColor: string2(),
   lang: string2(),
-  avatar: object({ mask: string2(), suit: string2(), cape: string2(), gear: string2(), trim: string2(), character: string2() }),
+  avatar: object({ mask: string2(), suit: string2(), cape: string2(), gear: string2(), trim: string2(), character: string2(), person: object({ skin: string2(), hair: string2(), face: string2() }), v226Look: string2(), tesoros: object({ frame: string2(), stage: string2(), badge: string2(), companion: string2() }) }),
   puntos: number2(),
   rayos: number2(),
   battlesWon: number2(),
@@ -11887,13 +11950,11 @@ var Actions = {
         stateJson: JSON.stringify(defaultState("es", grade))
       });
       const callerAS = await callerTeacherV16(ctx, args.teacherToken);
-      if (callerAS && callerAS.id !== "t-legacy") {
-        const mineAS = await classesOfTeacherV16(ctx, callerAS.id);
-        if (mineAS.length > 0) {
-          const scMapAS = await readStudentClassV16(ctx);
-          scMapAS[id] = mineAS[0].code;
-          await writeStudentClassV16(ctx, scMapAS);
-        }
+      const codeAS = await v24ClassCodeForNewStudent(ctx, callerAS);
+      if (codeAS) {
+        const scMapAS = await readStudentClassV16(ctx);
+        scMapAS[id] = codeAS;
+        await writeStudentClassV16(ctx, scMapAS);
       }
       ctx.invalidateQueries();
       return { id };
@@ -11935,13 +11996,11 @@ var Actions = {
         });
         existing.add(name);
         const callerAB = await callerTeacherV16(ctx, args.teacherToken);
-        if (callerAB && callerAB.id !== "t-legacy") {
-          const mineAB = await classesOfTeacherV16(ctx, callerAB.id);
-          if (mineAB.length > 0) {
-            const scMapAB = await readStudentClassV16(ctx);
-            scMapAB[id] = mineAB[0].code;
-            await writeStudentClassV16(ctx, scMapAB);
-          }
+        const codeAB = await v24ClassCodeForNewStudent(ctx, callerAB);
+        if (codeAB) {
+          const scMapAB = await readStudentClassV16(ctx);
+          scMapAB[id] = codeAB;
+          await writeStudentClassV16(ctx, scMapAB);
         }
         added += 1;
         addedNames.push(name);
@@ -12006,6 +12065,8 @@ var Actions = {
           changed = true;
         }
         for (const mode of ["math", "en", "es"]) {
+          if (mode === "math" && st.mathOverride)
+            continue;
           const cur = st.belts[mode] ?? 0;
           if (cur < start.belt) {
             st.belts[mode] = start.belt;
@@ -12188,14 +12249,7 @@ var Actions = {
           name: r.name,
           badgeColor: r.badgeColor,
           lang: st.lang === "en" ? "en" : "es",
-          avatar: {
-            mask: st.equipped.mask,
-            suit: st.equipped.suit,
-            cape: st.equipped.cape,
-            gear: st.equipped.gear,
-            trim: st.equipped.trim,
-            character: typeof st.character === "string" ? st.character : ""
-          },
+          avatar: v226AvatarOut(st),
           puntos: st.puntosTotal,
           rayos: st.rayos,
           monedas: typeof st.monedas === "number" ? st.monedas : 0,
@@ -12677,8 +12731,12 @@ var Actions = {
         if (!raw)
           return { authorized: false, session: null };
         const s = JSON.parse(raw);
-        const scoreboard = Object.values(s.perStudent ?? {}).map((p) => ({ name: p.name, gold: p.gold })).sort((a, b) => b.gold - a.gold || a.name.localeCompare(b.name));
         const gate = await gateAccess(ctx, args.teacherToken, args.classCode);
+        const v226Rows = gate.authorized ? new Map((await store.studentsAll()).map((r) => [r.id, r])) : null;
+        const scoreboard = Object.entries(s.perStudent ?? {}).map(([sid, p]) => {
+          const row = v226Rows?.get(sid);
+          return row ? { name: p.name, gold: p.gold, badgeColor: row.badgeColor, avatar: v226AvatarOut(parseState(row.stateJson)) } : { name: p.name, gold: p.gold };
+        }).sort((a, b) => b.gold - a.gold || a.name.localeCompare(b.name));
         const coldSummary = s.summary && typeof s.summary === "object" ? (() => {
           const sm = s.summary;
           return {
